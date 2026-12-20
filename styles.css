@@ -995,16 +995,31 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 20vh 0 0;
+    padding: 21vh 0 0;
     min-height: 0;
+  }
+
+  /* Curated asymmetric triptych: Umeda vertical (left) + portrait & street shot stacked (right) */
+  .mobile-triptych {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 82vw;
+  }
+
+  .mobile-trip-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
   }
 
   .mobile-print-btn {
     background: none;
     border: 0;
     padding: 0;
-    max-width: 100%;
-    max-height: 36vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1015,16 +1030,22 @@ body {
     display: block;
     width: auto;
     height: auto;
-    max-width: 78vw;
-    max-height: 34vh;
-    padding: 6px;
+    max-width: 44vw;
+    max-height: 31vh;
+    padding: 5px;
     background: #d2cbc0;
     outline: 1px solid rgba(58, 49, 40, 0.34);
     box-shadow:
-      0 6px 18px rgba(0, 0, 0, 0.42),
-      0 1px 3px rgba(0, 0, 0, 0.35);
+      0 5px 14px rgba(0, 0, 0, 0.42),
+      0 1px 2px rgba(0, 0, 0, 0.35);
     filter: brightness(0.92) contrast(0.98) saturate(0.94);
     transition: opacity 0.35s ease, filter 1.2s ease;
+  }
+
+  .mobile-trip-small-img {
+    max-width: 30vw;
+    max-height: 13.5vh;
+    padding: 4px;
   }
 
   .mobile-room[data-active-mood="amber"] .mobile-print-img {

@@ -535,10 +535,18 @@ function showMobilePhoto(idx, fade = true) {
 }
 
 if (mobilePrintImg) {
-  showMobilePhoto(mobileIdx, false);
   mobileLightBtn.addEventListener("click", cycleMood);
   mobileBrandBtn.addEventListener("click", openAbout);
   mobilePrintBtn.addEventListener("click", () => openLightbox(mobileIdx));
+
+  const mobilePortraitTile = document.getElementById("mobilePortraitTile");
+  const mobileSidePhotoBtn = document.getElementById("mobileSidePhotoBtn");
+  const sidePhotoIdx = PHOTOS.findIndex((p) => p.src.includes("photo-04.jpg"));
+  if (mobilePortraitTile) mobilePortraitTile.addEventListener("click", openAbout);
+  if (mobileSidePhotoBtn && sidePhotoIdx >= 0) {
+    mobileSidePhotoBtn.addEventListener("click", () => openLightbox(sidePhotoIdx));
+  }
+
   if (mobilePrevBtn) mobilePrevBtn.addEventListener("click", () => showMobilePhoto(mobileIdx - 1));
   if (mobileNextBtn) mobileNextBtn.addEventListener("click", () => showMobilePhoto(mobileIdx + 1));
   if (mobileArchiveBtn) {
@@ -622,23 +630,5 @@ if (mobilePrintImg) {
     cdPlayerBtn.setAttribute("aria-expanded", "true");
   });
 
-  // Thumb swipe left/right to walk through the gallery
-  let touchStartX = 0;
-  mobileStage.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.changedTouches[0].clientX;
-    },
-    { passive: true }
-  );
-  mobileStage.addEventListener(
-    "touchend",
-    (e) => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 40) {
-        showMobilePhoto(dx < 0 ? mobileIdx + 1 : mobileIdx - 1);
-      }
-    },
-    { passive: true }
-  );
+  // Umeda Sky mist shot stays permanently anchored on the mobile home screen
 }
