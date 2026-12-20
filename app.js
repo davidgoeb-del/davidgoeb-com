@@ -520,7 +520,9 @@ let mobileIdx = mistPhotoIdx >= 0 ? mistPhotoIdx : 0;
 function showMobilePhoto(idx, fade = true) {
   mobileIdx = (idx + PHOTOS.length) % PHOTOS.length;
   const item = PHOTOS[mobileIdx];
-  mobileCounter.textContent = `${String(mobileIdx + 1).padStart(2, "0")} / ${String(PHOTOS.length).padStart(2, "0")}`;
+  if (mobileCounter) {
+    mobileCounter.textContent = `${String(mobileIdx + 1).padStart(2, "0")} / ${String(PHOTOS.length).padStart(2, "0")}`;
+  }
   if (!fade) {
     mobilePrintImg.src = item.src;
     return;
@@ -537,8 +539,8 @@ if (mobilePrintImg) {
   mobileLightBtn.addEventListener("click", cycleMood);
   mobileBrandBtn.addEventListener("click", openAbout);
   mobilePrintBtn.addEventListener("click", () => openLightbox(mobileIdx));
-  mobilePrevBtn.addEventListener("click", () => showMobilePhoto(mobileIdx - 1));
-  mobileNextBtn.addEventListener("click", () => showMobilePhoto(mobileIdx + 1));
+  if (mobilePrevBtn) mobilePrevBtn.addEventListener("click", () => showMobilePhoto(mobileIdx - 1));
+  if (mobileNextBtn) mobileNextBtn.addEventListener("click", () => showMobilePhoto(mobileIdx + 1));
   if (mobileArchiveBtn) {
     mobileArchiveBtn.addEventListener("click", () => {
       document.getElementById("mobileBasement").scrollIntoView({ behavior: "smooth" });

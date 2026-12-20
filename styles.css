@@ -973,28 +973,6 @@ body {
     cursor: pointer;
   }
 
-  .mobile-header {
-    position: relative;
-    z-index: 6;
-    display: flex;
-    justify-content: center;
-    padding-top: 22px;
-  }
-
-  .mobile-title {
-    background: none;
-    border: 0;
-    padding: 8px 14px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.34em;
-    text-indent: 0.34em;
-    color: rgba(242, 236, 224, 0.84);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
-    cursor: pointer;
-  }
-
   .mobile-stage {
     position: relative;
     z-index: 6;
@@ -1003,8 +981,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
-    padding: 13vh 0 0;
+    padding: 20vh 0 0;
     min-height: 0;
   }
 
@@ -1044,39 +1021,28 @@ body {
     filter: brightness(0.8) contrast(1.04) sepia(0.06) saturate(0.88);
   }
 
-  .mobile-swipe-hint {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-  }
-
-  .mobile-step {
-    background: none;
-    border: 0;
-    color: rgba(242, 236, 224, 0.78);
-    font-size: 26px;
-    line-height: 1;
-    padding: 6px 12px;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
-    cursor: pointer;
-  }
-
-  .mobile-counter {
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    color: rgba(242, 236, 224, 0.72);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
-    font-variant-numeric: tabular-nums;
-  }
-
   .mobile-footer {
     position: relative;
     z-index: 6;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 6px 4px 2px;
+    gap: 10px;
+    padding: 0 4px 12px;
+  }
+
+  .mobile-title {
+    background: none;
+    border: 0;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    text-indent: 0.34em;
+    color: rgba(242, 236, 224, 0.84);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
   }
 
   .mobile-action {
@@ -1085,16 +1051,16 @@ body {
     gap: 7px;
     background: none;
     border: 0;
-    padding: 10px 6px;
+    padding: 6px 12px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 500;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: rgba(242, 236, 224, 0.86);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    color: rgba(242, 236, 224, 0.72);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.58);
     cursor: pointer;
-    max-width: 72%;
+    max-width: 90%;
   }
 
   .mobile-action.is-playing {
