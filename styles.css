@@ -1337,16 +1337,16 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
     width: 100%;
-    max-width: 82vw;
+    max-width: 76vw;
   }
 
   .studio-room-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 14px;
     width: 100%;
   }
 
@@ -1366,27 +1366,27 @@ body {
     display: block;
     width: auto;
     height: auto;
-    max-width: 66vw;
-    max-height: 18vh;
-    padding: 5px;
+    max-width: 52vw;
+    max-height: 14vh;
+    padding: 4px;
     background: #d2cbc0;
     outline: 1px solid rgba(58, 49, 40, 0.34);
     box-shadow:
-      0 5px 14px rgba(0, 0, 0, 0.42),
-      0 1px 2px rgba(0, 0, 0, 0.34);
+      0 4px 10px rgba(0, 0, 0, 0.4),
+      0 1px 2px rgba(0, 0, 0, 0.32);
     filter: brightness(0.92) contrast(0.98) saturate(0.94);
     transition: filter 1.2s ease;
   }
 
   .studio-room-row .studio-room-img {
-    max-width: 34vw;
-    max-height: 14.5vh;
-    padding: 4px;
+    max-width: 30vw;
+    max-height: 11.5vh;
+    padding: 3px;
   }
 
-  /* Clear the rusty exhaust fan and hanging pothos plant cleanly on the right-wing crop */
+  /* Sit cleanly on flat bare concrete between the exhaust fan above and bench/mug below */
   .studio-room.room-var-1 {
-    padding-top: 37vh;
+    padding-top: 38.5vh;
   }
 
   .mobile-scroll[data-active-mood="amber"] .studio-room-img {
