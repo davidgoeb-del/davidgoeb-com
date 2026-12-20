@@ -547,26 +547,53 @@ if (mobilePrintImg) {
     });
   }
 
-  // Render all 12 uncropped prints onto the lower warehouse concrete wall
-  const basementWall = document.getElementById("mobileBasementWall");
+  // Build individual full-screen concrete studio rooms below (one photo per room, no CD player)
+  const mobileRoomsEl = document.getElementById("mobileRooms");
   const mobileScrollEl = document.getElementById("mobileScroll");
-  const mobileTopBtn = document.getElementById("mobileTopBtn");
-  const mobileFootTopBtn = document.getElementById("mobileFootTopBtn");
 
-  if (basementWall) {
-    GALLERY_PHOTOS.forEach((photo, idx) => {
+  if (mobileRoomsEl) {
+    const otherPhotos = GALLERY_PHOTOS.map((photo, idx) => ({ photo, idx })).filter(
+      (entry) => entry.idx !== mobileIdx
+    );
+
+    otherPhotos.forEach((entry, roomNum) => {
+      const room = document.createElement("section");
+      room.className = `studio-room room-var-${roomNum % 4}`;
+      room.setAttribute("aria-label", `Gallery room ${roomNum + 2}`);
+
+      const floor = document.createElement("div");
+      floor.className = "studio-room-floor";
+      floor.setAttribute("aria-hidden", "true");
+
+      const grain = document.createElement("div");
+      grain.className = "studio-room-grain";
+      grain.setAttribute("aria-hidden", "true");
+
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "basement-print-btn";
-      btn.innerHTML = `<img class="basement-print-img" src="${photo.src}" alt="Photograph by David Goeb" loading="lazy" />`;
-      btn.addEventListener("click", () => openLightbox(idx));
-      basementWall.appendChild(btn);
+      btn.className = "studio-room-print-btn";
+      btn.setAttribute("aria-label", "View photograph");
+      btn.innerHTML = `<img class="studio-room-img" src="${entry.photo.src}" alt="Photograph by David Goeb" loading="lazy" />`;
+      btn.addEventListener("click", () => openLightbox(entry.idx));
+
+      room.appendChild(floor);
+      room.appendChild(btn);
+
+      if (roomNum === otherPhotos.length - 1) {
+        const backBtn = document.createElement("button");
+        backBtn.type = "button";
+        backBtn.className = "studio-room-top";
+        backBtn.textContent = "↑ listening room";
+        backBtn.addEventListener("click", () =>
+          mobileScrollEl.scrollTo({ top: 0, behavior: "smooth" })
+        );
+        room.appendChild(backBtn);
+      }
+
+      room.appendChild(grain);
+      mobileRoomsEl.appendChild(room);
     });
   }
-
-  const scrollUp = () => mobileScrollEl.scrollTo({ top: 0, behavior: "smooth" });
-  if (mobileTopBtn) mobileTopBtn.addEventListener("click", scrollUp);
-  if (mobileFootTopBtn) mobileFootTopBtn.addEventListener("click", scrollUp);
   mobileListenBtn.addEventListener("click", () => {
     if (activeTrackIndex < 0) {
       playTrack(0);

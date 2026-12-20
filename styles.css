@@ -915,7 +915,8 @@ body {
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
-    background: #23211e;
+    scroll-snap-type: y proximity;
+    background: #1a1916;
   }
 
   .mobile-room {
@@ -923,6 +924,7 @@ body {
     width: 100%;
     height: 100dvh;
     min-height: 100vh;
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1080,113 +1082,121 @@ body {
     color: rgba(242, 236, 224, 0.72);
   }
 
-  /* Floor 2: Lower Concrete Warehouse Gallery */
-  .mobile-basement {
+  /* Lower Studio Rooms — each is its own full-screen quiet concrete room (no CD player) */
+  .studio-room {
     position: relative;
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(120, 114, 102, 0.16) 0%, transparent 55%),
-      linear-gradient(180deg, #1d1b18 0%, #2a2723 30%, #23211e 100%);
-    padding: 44px 20px max(60px, env(safe-area-inset-bottom));
+    width: 100%;
+    height: 100dvh;
     min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 22px;
     overflow: hidden;
+    border-top: 1px solid rgba(255, 252, 244, 0.05);
+    transition: background 1.2s ease;
   }
 
-  .mobile-scroll[data-active-mood="amber"] .mobile-basement {
+  /* Subtle unique concrete walls & directional light shifts per room */
+  .studio-room.room-var-0 {
     background:
-      radial-gradient(ellipse at 70% 10%, rgba(196, 152, 92, 0.16) 0%, transparent 55%),
-      linear-gradient(180deg, #1e1b17 0%, #2d2821 35%, #23201b 100%);
+      radial-gradient(ellipse at 22% 18%, rgba(212, 198, 174, 0.16) 0%, transparent 56%),
+      linear-gradient(180deg, #1b1916 0%, #2d2a25 50%, #1c1a17 100%);
   }
 
-  .mobile-scroll[data-active-mood="night"] .mobile-basement {
+  .studio-room.room-var-1 {
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(145, 130, 108, 0.1) 0%, transparent 50%),
-      linear-gradient(180deg, #12110f 0%, #191815 45%, #12110f 100%);
+      radial-gradient(ellipse at 82% 24%, rgba(196, 162, 114, 0.17) 0%, transparent 52%),
+      linear-gradient(168deg, #1e1b17 0%, #2a2620 48%, #181613 100%);
   }
 
-  .mobile-basement-grain {
+  .studio-room.room-var-2 {
+    background:
+      radial-gradient(ellipse at 50% 8%, rgba(164, 174, 182, 0.13) 0%, transparent 50%),
+      linear-gradient(180deg, #18191b 0%, #252627 52%, #171718 100%);
+  }
+
+  .studio-room.room-var-3 {
+    background:
+      radial-gradient(ellipse at 74% 76%, rgba(176, 148, 112, 0.13) 0%, transparent 58%),
+      radial-gradient(ellipse at 26% 12%, rgba(138, 134, 126, 0.12) 0%, transparent 45%),
+      linear-gradient(180deg, #191815 0%, #2b2722 50%, #161513 100%);
+  }
+
+  /* Deepen all rooms gracefully when night lighting is active */
+  .mobile-scroll[data-active-mood="night"] .studio-room {
+    filter: brightness(0.8);
+  }
+
+  .mobile-scroll[data-active-mood="amber"] .studio-room {
+    filter: sepia(0.06) brightness(0.98);
+  }
+
+  .studio-room-floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18%;
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 9, 8, 0.42) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .studio-room-grain {
     position: absolute;
     inset: 0;
     pointer-events: none;
     opacity: 0.06;
     mix-blend-mode: overlay;
+    z-index: 3;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  .mobile-basement-head {
+  .studio-room-print-btn {
     position: relative;
     z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 34px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(242, 236, 224, 0.1);
-  }
-
-  .mobile-basement-label {
-    font-size: 10px;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: rgba(242, 236, 224, 0.52);
-  }
-
-  .mobile-top-btn {
-    background: none;
-    border: 0;
-    padding: 6px 4px;
-    font-family: inherit;
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(242, 236, 224, 0.72);
-    cursor: pointer;
-  }
-
-  .mobile-basement-wall {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-    align-items: center;
-  }
-
-  .basement-print-btn {
     background: none;
     border: 0;
     padding: 0;
-    width: 100%;
+    max-width: 100%;
+    max-height: 76vh;
     display: flex;
+    align-items: center;
     justify-content: center;
     cursor: pointer;
   }
 
-  .basement-print-img {
+  .studio-room-img {
     display: block;
     width: auto;
     height: auto;
-    max-width: 100%;
-    max-height: 70vh;
+    max-width: calc(100vw - 44px);
+    max-height: 72vh;
     padding: 7px;
     background: #d2cbc0;
     outline: 1px solid rgba(58, 49, 40, 0.34);
     box-shadow:
-      0 6px 18px rgba(0, 0, 0, 0.42),
-      0 1px 3px rgba(0, 0, 0, 0.32);
+      0 8px 24px rgba(0, 0, 0, 0.45),
+      0 2px 4px rgba(0, 0, 0, 0.32);
     filter: brightness(0.92) contrast(0.98) saturate(0.94);
-    transition: filter 1.2s ease;
   }
 
-  .mobile-scroll[data-active-mood="night"] .basement-print-img {
-    filter: brightness(0.8) contrast(1.04) sepia(0.06) saturate(0.88);
-  }
-
-  .mobile-basement-foot {
+  .studio-room-top {
     position: relative;
-    z-index: 2;
-    display: flex;
-    justify-content: center;
-    margin-top: 44px;
+    z-index: 4;
+    margin-top: 28px;
+    background: none;
+    border: 0;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(242, 236, 224, 0.65);
+    cursor: pointer;
   }
 }
 
