@@ -17,20 +17,148 @@
 html,
 body {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   background: var(--bg);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
   -webkit-tap-highlight-color: transparent;
 }
 
 .viewport {
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  scroll-snap-align: start;
   display: grid;
   place-items: center;
   background: radial-gradient(circle at center, #1a1917 0%, #0b0b0a 100%);
+}
+
+/* Desktop Lower Studio Rooms (same calm warehouse lighting, zero CD player, music flows uninterrupted) */
+.desktop-rooms {
+  display: block;
+}
+
+.desktop-room {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  scroll-snap-align: start;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #141311;
+  border-top: 12px solid #0b0b09;
+  box-shadow: inset 0 34px 44px -20px rgba(0, 0, 0, 0.72);
+}
+
+.desktop-room-inner {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  overflow: hidden;
+}
+
+.desktop-room-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+.desktop-room-plate.is-active {
+  opacity: 1;
+}
+
+.desktop-room-wall {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 26%;
+  height: 36%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4%;
+  z-index: 3;
+}
+
+.desktop-room-print-btn {
+  flex: 1 1 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.desktop-room-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  padding: clamp(4px, 0.55vw, 8px);
+  background: #d2cbc0;
+  outline: 1px solid rgba(58, 49, 40, 0.34);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.34);
+  filter: brightness(0.9) contrast(0.98) saturate(0.92);
+  -webkit-user-drag: none;
+  user-select: none;
+  transition: filter 1.2s ease, outline-color 0.25s ease;
+}
+
+.desktop-room-print-btn:hover .desktop-room-img {
+  outline-color: rgba(244, 241, 234, 0.45);
+}
+
+.desktop-room[data-active-mood="amber"] .desktop-room-img {
+  filter: brightness(0.88) contrast(1.0) sepia(0.1) saturate(0.98);
+}
+
+.desktop-room[data-active-mood="night"] .desktop-room-img {
+  filter: brightness(0.76) contrast(1.04) sepia(0.06) saturate(0.86);
+}
+
+.desktop-room-top {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: none;
+  border: 0;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(238, 232, 220, 0.72);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  z-index: 6;
+}
+
+.desktop-room-top:hover {
+  color: #fffdf8;
+}
+
+/* Hide desktop lower rooms on portrait phones (mobile uses .mobile-scroll) */
+@media (max-width: 768px) and (orientation: portrait) {
+  .desktop-rooms {
+    display: none;
+  }
 }
 
 /* Locked 16:9 stage so percentage hotspots never drift */

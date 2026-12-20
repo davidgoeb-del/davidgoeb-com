@@ -1,13 +1,13 @@
 const TRACKS = [
   {
-    id: "not-my-sun",
-    title: "Not My Sun — Lowfi Remix",
-    src: "public/audio/not-my-sun-osaka.mp3",
-  },
-  {
     id: "marigold",
     title: "Marigold — Lowfi Remix",
     src: "public/audio/marigold-lofi.mp3",
+  },
+  {
+    id: "not-my-sun",
+    title: "Not My Sun — Lowfi Remix",
+    src: "public/audio/not-my-sun-osaka.mp3",
   },
 ];
 
@@ -72,7 +72,14 @@ function nextTriple() {
   return picked;
 }
 
-let [leftIndex, middleIndex, rightIndex] = nextTriple();
+// Desktop Room 1 Hero Anchor Trio (fixed — prints never swap unexpectedly)
+const desktopLeftIdx = PHOTOS.findIndex((p) => p.src.includes("photo-02.jpg")); // B&W old man in window
+const desktopMidIdx = PHOTOS.findIndex((p) => p.src.includes("photo-08.jpg")); // Umeda Sky mist shot
+const desktopRightIdx = PHOTOS.findIndex((p) => p.src.includes("photo-12.jpg")); // Overpass sunflare
+
+let leftIndex = desktopLeftIdx >= 0 ? desktopLeftIdx : 0;
+let middleIndex = desktopMidIdx >= 0 ? desktopMidIdx : 1;
+let rightIndex = desktopRightIdx >= 0 ? desktopRightIdx : 2;
 let currentMood = "day";
 let lastNaturalMood = "day";
 
@@ -97,8 +104,11 @@ function setMood(mood) {
   plates.forEach((plate) => {
     plate.classList.toggle("is-active", plate.dataset.mood === mood);
   });
-  document.querySelectorAll(".mobile-plate, .studio-room-plate").forEach((plate) => {
+  document.querySelectorAll(".mobile-plate, .studio-room-plate, .desktop-room-plate").forEach((plate) => {
     plate.classList.toggle("is-active", plate.dataset.mood === mood);
+  });
+  document.querySelectorAll(".desktop-room").forEach((room) => {
+    room.dataset.activeMood = mood;
   });
 }
 
@@ -142,53 +152,79 @@ function setWallImage(imgEl, idx, fade = false) {
   }, 450);
 }
 
+// Desktop Room 1 prints are calm and permanent — click any print to step closer in lightbox
 setWallImage(frameLeftImg, leftIndex, false);
 setWallImage(frameMiddleImg, middleIndex, false);
 setWallImage(frameRightImg, rightIndex, false);
-
-// Slow staggered rotation: ONE print gently shifts every ~9s (left -> right -> middle)
-// Always keeps 3 unique photos on the wall, pauses if any overlay is open
-let rotateStep = 0;
-
-function pickUniqueNext(currentIds) {
-  for (let attempt = 0; attempt < PHOTOS.length * 2; attempt++) {
-    if (deckCursor >= deck.length) {
-      deck = shuffleDeck(PHOTOS.length, daySeed + Math.floor(Math.random() * 10000));
-      deckCursor = 0;
-    }
-    const candidate = deck[deckCursor++];
-    if (!currentIds.includes(candidate)) return candidate;
-  }
-  return (currentIds[0] + 1) % PHOTOS.length;
-}
-
-setInterval(() => {
-  if (
-    galleryOverlay.classList.contains("is-open") ||
-    lightbox.classList.contains("is-open") ||
-    aboutOverlay.classList.contains("is-open")
-  ) {
-    return;
-  }
-  const slot = rotateStep % 3;
-  rotateStep++;
-  const next = pickUniqueNext([leftIndex, middleIndex, rightIndex]);
-  if (slot === 0) {
-    leftIndex = next;
-    setWallImage(frameLeftImg, leftIndex, true);
-  } else if (slot === 1) {
-    rightIndex = next;
-    setWallImage(frameRightImg, rightIndex, true);
-  } else {
-    middleIndex = next;
-    setWallImage(frameMiddleImg, middleIndex, true);
-  }
-}, 9000);
 
 // Clicking any wall print opens it big in the foreground (never stops the music)
 frameLeftBtn.addEventListener("click", () => openLightbox(leftIndex));
 frameMiddleBtn.addEventListener("click", () => openLightbox(middleIndex));
 frameRightBtn.addEventListener("click", () => openLightbox(rightIndex));
+
+// Build lower Desktop Studio Rooms (3 uncropped prints per room, synced day/amber/night lighting)
+const desktopRoomsEl = document.getElementById("desktopRooms");
+if (desktopRoomsEl) {
+  const desktopHomeIds = new Set([leftIndex, middleIndex, rightIndex]);
+  const desktopRest = PHOTOS.map((photo, idx) => ({ photo, idx })).filter(
+    (entry) => entry.photo.src && !desktopHomeIds.has(entry.idx)
+  );
+  const desktopChunks = [];
+  for (let i = 0; i < desktopRest.length; i += 3) {
+    desktopChunks.push(desktopRest.slice(i, i + 3));
+  }
+  desktopChunks.forEach((group, roomNum) => {
+    const section = document.createElement("section");
+    section.className = "desktop-room";
+    section.dataset.activeMood = currentMood;
+    section.setAttribute("aria-label", `Gallery room ${roomNum + 2}`);
+
+    const inner = document.createElement("div");
+    inner.className = "desktop-room-inner";
+
+    ["day", "amber", "night"].forEach((mood) => {
+      const plate = document.createElement("img");
+      plate.src = `public/room/room-${mood}.jpg?v=2`;
+      plate.alt = "";
+      plate.dataset.mood = mood;
+      plate.setAttribute("aria-hidden", "true");
+      plate.loading = "lazy";
+      plate.className = "desktop-room-plate" + (mood === currentMood ? " is-active" : "");
+      inner.appendChild(plate);
+    });
+
+    const grain = document.createElement("div");
+    grain.className = "film-grain";
+    grain.setAttribute("aria-hidden", "true");
+
+    const wall = document.createElement("div");
+    wall.className = "desktop-room-wall";
+    group.forEach((entry) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "desktop-room-print-btn";
+      btn.setAttribute("aria-label", "View photograph");
+      btn.innerHTML = `<img class="desktop-room-img" src="${entry.photo.src}" alt="Photograph by David Goeb" loading="lazy" />`;
+      btn.addEventListener("click", () => openLightbox(entry.idx));
+      wall.appendChild(btn);
+    });
+
+    inner.appendChild(wall);
+    inner.appendChild(grain);
+
+    if (roomNum === desktopChunks.length - 1) {
+      const topBtn = document.createElement("button");
+      topBtn.type = "button";
+      topBtn.className = "desktop-room-top";
+      topBtn.textContent = "↑ listening room";
+      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      inner.appendChild(topBtn);
+    }
+
+    section.appendChild(inner);
+    desktopRoomsEl.appendChild(section);
+  });
+}
 
 // Casual leaning postcard + corner signature open About card
 const postcardBtn = document.getElementById("postcardBtn");
