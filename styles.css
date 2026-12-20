@@ -1015,8 +1015,8 @@ body {
     display: block;
     width: auto;
     height: auto;
-    max-width: calc(100vw - 44px);
-    max-height: 35vh;
+    max-width: 78vw;
+    max-height: 34vh;
     padding: 6px;
     background: #d2cbc0;
     outline: 1px solid rgba(58, 49, 40, 0.34);
@@ -1186,8 +1186,8 @@ body {
     display: block;
     width: auto;
     height: auto;
-    max-width: calc(100vw - 44px);
-    max-height: 35vh;
+    max-width: 78vw;
+    max-height: 33vh;
     padding: 6px;
     background: #d2cbc0;
     outline: 1px solid rgba(58, 49, 40, 0.34);
