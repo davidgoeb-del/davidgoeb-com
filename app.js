@@ -97,7 +97,7 @@ function setMood(mood) {
   plates.forEach((plate) => {
     plate.classList.toggle("is-active", plate.dataset.mood === mood);
   });
-  document.querySelectorAll(".mobile-plate").forEach((plate) => {
+  document.querySelectorAll(".mobile-plate, .studio-room-plate").forEach((plate) => {
     plate.classList.toggle("is-active", plate.dataset.mood === mood);
   });
 }
@@ -561,9 +561,20 @@ if (mobilePrintImg) {
       room.className = `studio-room room-var-${roomNum % 4}`;
       room.setAttribute("aria-label", `Gallery room ${roomNum + 2}`);
 
-      const floor = document.createElement("div");
-      floor.className = "studio-room-floor";
-      floor.setAttribute("aria-hidden", "true");
+      ["day", "amber", "night"].forEach((mood) => {
+        const plate = document.createElement("img");
+        plate.src = `public/room/room-${mood}.jpg?v=2`;
+        plate.alt = "";
+        plate.dataset.mood = mood;
+        plate.setAttribute("aria-hidden", "true");
+        plate.loading = "lazy";
+        plate.className = "studio-room-plate" + (mood === currentMood ? " is-active" : "");
+        room.appendChild(plate);
+      });
+
+      const scrim = document.createElement("div");
+      scrim.className = "studio-room-scrim";
+      scrim.setAttribute("aria-hidden", "true");
 
       const grain = document.createElement("div");
       grain.className = "studio-room-grain";
@@ -576,7 +587,7 @@ if (mobilePrintImg) {
       btn.innerHTML = `<img class="studio-room-img" src="${entry.photo.src}" alt="Photograph by David Goeb" loading="lazy" />`;
       btn.addEventListener("click", () => openLightbox(entry.idx));
 
-      room.appendChild(floor);
+      room.appendChild(scrim);
       room.appendChild(btn);
 
       if (roomNum === otherPhotos.length - 1) {
@@ -594,14 +605,21 @@ if (mobilePrintImg) {
       mobileRoomsEl.appendChild(room);
     });
   }
-  mobileListenBtn.addEventListener("click", () => {
-    if (activeTrackIndex < 0) {
-      playTrack(0);
-      return;
-    }
+  const mobilePlayerTap = document.getElementById("mobilePlayerTap");
+  const openMobileSleeve = () => {
     const isOpen = cdSleeve.classList.toggle("is-open");
     cdSleeve.setAttribute("aria-hidden", String(!isOpen));
     cdPlayerBtn.setAttribute("aria-expanded", String(isOpen));
+  };
+  if (mobilePlayerTap) mobilePlayerTap.addEventListener("click", openMobileSleeve);
+
+  mobileListenBtn.addEventListener("click", () => {
+    if (activeTrackIndex < 0) {
+      playTrack(0);
+    }
+    cdSleeve.classList.add("is-open");
+    cdSleeve.setAttribute("aria-hidden", "false");
+    cdPlayerBtn.setAttribute("aria-expanded", "true");
   });
 
   // Thumb swipe left/right to walk through the gallery

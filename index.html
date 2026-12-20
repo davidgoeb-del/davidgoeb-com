@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>David Goeb — Studio Gallery</title>
-  <link rel="stylesheet" href="styles.css?v=37" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 </head>
 <body>
   <main class="viewport">
@@ -139,6 +139,9 @@
       <!-- Tap ceiling/skylight to shift day -> amber -> night -->
       <button class="mobile-light-tap" id="mobileLightBtn" type="button" aria-label="Change room lighting"></button>
 
+      <!-- Tap the CD player / turntable directly on the phone to open song selections -->
+      <button class="mobile-player-tap" id="mobilePlayerTap" type="button" aria-label="Open CD player and song list"></button>
+
       <div class="mobile-stage" id="mobileStage">
         <button class="mobile-print-btn" id="mobilePrintBtn" type="button" aria-label="View photograph">
           <img class="mobile-print-img" id="mobilePrintImg" src="" alt="Photograph by David Goeb" />
@@ -159,6 +162,6 @@
     <div id="mobileRooms"></div>
   </div>
 
-  <script src="app.js?v=37"></script>
+  <script src="app.js?v=39"></script>
 </body>
 </html>
