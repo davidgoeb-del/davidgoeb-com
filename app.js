@@ -541,7 +541,7 @@ if (mobilePrintImg) {
 
   const mobilePortraitTile = document.getElementById("mobilePortraitTile");
   const mobileSidePhotoBtn = document.getElementById("mobileSidePhotoBtn");
-  const sidePhotoIdx = PHOTOS.findIndex((p) => p.src.includes("photo-04.jpg"));
+  const sidePhotoIdx = PHOTOS.findIndex((p) => p.src.includes("photo-02.jpg"));
   if (mobilePortraitTile) mobilePortraitTile.addEventListener("click", openAbout);
   if (mobileSidePhotoBtn && sidePhotoIdx >= 0) {
     mobileSidePhotoBtn.addEventListener("click", () => openLightbox(sidePhotoIdx));
