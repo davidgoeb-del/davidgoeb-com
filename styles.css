@@ -1256,7 +1256,7 @@ body {
     color: rgba(242, 236, 224, 0.72);
   }
 
-  /* Lower Studio Rooms — subtle concrete doorway-shadow threshold between rooms */
+  /* Lower Studio Rooms — hung at true standing eye-level, well above bench seating height */
   .studio-room {
     position: relative;
     width: 100%;
@@ -1267,7 +1267,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 34vh 22px 36px;
+    padding: 28vh 22px 36px;
     overflow: hidden;
     background: #141311;
     box-shadow: inset 0 28px 34px -18px rgba(0, 0, 0, 0.72);
@@ -1384,9 +1384,9 @@ body {
     padding: 3px;
   }
 
-  /* Sit cleanly on flat bare concrete between the exhaust fan above and bench/mug below */
+  /* Standing eye-level hang — generous seating clearance above the bench & mug, clears fan & plant */
   .studio-room.room-var-1 {
-    padding-top: 38.5vh;
+    padding-top: 32.5vh;
   }
 
   .mobile-scroll[data-active-mood="amber"] .studio-room-img {
