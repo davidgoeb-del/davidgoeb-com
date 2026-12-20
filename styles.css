@@ -1127,21 +1127,21 @@ body {
     opacity: 1;
   }
 
-  /* Alternate between the REAL left wing (concrete + camera + stool) and right wing (exposed brick + plant + chair) */
+  /* Alternate between the REAL flat back concrete wall segments (never jammed into side corners) */
   .studio-room.room-var-0 .studio-room-plate {
-    object-position: 14% 48%;
+    object-position: 23% 48%;
   }
 
   .studio-room.room-var-1 .studio-room-plate {
-    object-position: 88% 48%;
+    object-position: 82% 48%;
   }
 
   .studio-room.room-var-2 .studio-room-plate {
-    object-position: 26% 48%;
+    object-position: 30% 48%;
   }
 
   .studio-room.room-var-3 .studio-room-plate {
-    object-position: 76% 48%;
+    object-position: 72% 48%;
   }
 
   .studio-room-scrim {
@@ -1175,7 +1175,7 @@ body {
     border: 0;
     padding: 0;
     max-width: 100%;
-    max-height: 36vh;
+    max-height: 29vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1186,14 +1186,14 @@ body {
     display: block;
     width: auto;
     height: auto;
-    max-width: 78vw;
-    max-height: 33vh;
-    padding: 6px;
+    max-width: 60vw;
+    max-height: 28vh;
+    padding: 5px;
     background: #d2cbc0;
     outline: 1px solid rgba(58, 49, 40, 0.34);
     box-shadow:
-      0 6px 18px rgba(0, 0, 0, 0.44),
-      0 1px 3px rgba(0, 0, 0, 0.35);
+      0 5px 14px rgba(0, 0, 0, 0.42),
+      0 1px 2px rgba(0, 0, 0, 0.34);
     filter: brightness(0.92) contrast(0.98) saturate(0.94);
     transition: filter 1.2s ease;
   }
