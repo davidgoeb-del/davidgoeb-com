@@ -1,0 +1,944 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0f0e;
+  --ink: #f4f1ea;
+  --ink-muted: rgba(244, 241, 234, 0.62);
+  --surface: rgba(18, 18, 16, 0.84);
+  --border: rgba(244, 241, 234, 0.16);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viewport {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, #1a1917 0%, #0b0b0a 100%);
+}
+
+/* Locked 16:9 stage so percentage hotspots never drift */
+.room-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+  user-select: none;
+}
+
+.room-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+.room-plate.is-active {
+  opacity: 1;
+}
+
+/* Super faint film grain binding wall, prints, and postcard into one photograph */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Base hotspot */
+.hotspot {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.hotspot:focus-visible {
+  box-shadow: 0 0 0 2px rgba(244, 241, 234, 0.7);
+}
+
+/* Quiet stenciled gallery exhibition title on the bare concrete wall (under film grain) */
+.wall-title {
+  position: absolute;
+  left: 50%;
+  top: 23.8%;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: 0;
+  padding: 4px 12px;
+  font-size: clamp(12px, 1.35vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  color: rgba(238, 232, 220, 0.72);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
+  cursor: pointer;
+  z-index: 4;
+  white-space: nowrap;
+  transition: color 0.35s ease;
+}
+
+.room-stage[data-active-mood="night"] .wall-title {
+  color: rgba(240, 235, 224, 0.76);
+}
+
+.wall-title:hover {
+  color: rgba(250, 246, 238, 0.96);
+}
+
+/* True-aspect-ratio archival prints mounted directly on bare concrete wall */
+.gallery-wall {
+  position: absolute;
+  left: 19%;
+  right: 19%;
+  top: 31%;
+  height: 28%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3.5%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.wall-print {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.wall-print-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+
+.wall-print-btn:focus-visible .print-img {
+  box-shadow: 0 0 0 2px rgba(244, 241, 234, 0.85), 0 12px 28px rgba(0, 0, 0, 0.42);
+}
+
+.print-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  padding: clamp(4px, 0.55vw, 8px);
+  background: #d2cbc0;
+  outline: 1px solid rgba(58, 49, 40, 0.34);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.28),
+    0 1px 2px rgba(0, 0, 0, 0.34);
+  filter: brightness(0.9) contrast(0.98) saturate(0.92);
+  transition: opacity 0.9s ease, filter 1.2s ease, outline-color 0.25s ease;
+}
+
+.wall-print-btn:hover .print-img {
+  outline-color: rgba(244, 241, 234, 0.45);
+}
+
+/* Match print paper & ink directly to each room lighting plate */
+.room-stage[data-active-mood="amber"] .print-img,
+.room-stage[data-active-mood="amber"] .postcard-img {
+  filter: brightness(0.88) contrast(1.0) sepia(0.1) saturate(0.98);
+}
+
+.room-stage[data-active-mood="night"] .print-img,
+.room-stage[data-active-mood="night"] .postcard-img {
+  filter: brightness(0.76) contrast(1.04) sepia(0.06) saturate(0.86);
+}
+
+/* Casual leaning postcard portrait against the wall beside the music setup */
+.postcard-hotspot {
+  left: 60.2%;
+  top: 63.3%;
+  width: 4.5%;
+  z-index: 4;
+  transform: rotate(2.5deg);
+  transition: transform 0.25s ease;
+}
+
+.postcard-hotspot:hover {
+  transform: rotate(1deg);
+}
+
+.postcard-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 2px;
+  background: #d2cbc0;
+  outline: 1px solid rgba(58, 49, 40, 0.34);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  filter: brightness(0.88) contrast(0.98) saturate(0.92);
+  transition: filter 1.2s ease, outline-color 0.25s ease;
+}
+
+.postcard-hotspot:hover .postcard-img {
+  outline-color: rgba(244, 241, 234, 0.5);
+}
+
+/* Minimal About Card Overlay */
+.about-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 12, 10, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 35;
+}
+
+.about-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.about-card {
+  position: relative;
+  width: min(460px, 90vw);
+  background: rgba(20, 20, 18, 0.96);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.about-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(10, 10, 9, 0.55);
+  border: 0;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.about-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-body {
+  padding: 18px 20px 20px;
+}
+
+.about-body h2 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.about-body p {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.hud-brand-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: rgba(248, 244, 236, 0.88);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.2s ease;
+}
+
+.hud-brand-btn:hover {
+  color: #ffffff;
+}
+
+/* Turntable (quick play/pause hotspot beside CD player) */
+.turntable-hotspot {
+  left: 43.3%;
+  top: 64.5%;
+  width: 7.8%;
+  height: 5.8%;
+  z-index: 4;
+}
+
+/* Soft warm vacuum-tube ambient glow across the listening station */
+.audio-glow {
+  position: absolute;
+  left: 36%;
+  top: 58%;
+  width: 28%;
+  height: 26%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 198, 128, 0.22) 0%,
+    rgba(255, 178, 98, 0.08) 45%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  z-index: 2;
+}
+
+.audio-glow.is-playing {
+  opacity: 1;
+  animation: warmBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes warmBreathe {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Upright CD Player (pure untouched photograph — zero fake dots) */
+.cd-hotspot {
+  left: 52.0%;
+  top: 61.4%;
+  width: 3.4%;
+  height: 8.5%;
+  z-index: 4;
+}
+
+/* Wall Fan (pure photo, subtle audio toggle only) */
+.fan-hotspot {
+  left: 68.0%;
+  top: 16.5%;
+  width: 6.6%;
+  height: 12.2%;
+  z-index: 4;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Sleek Translucent Mini-CD Listening Sleeve */
+.cd-sleeve {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: min(320px, 88vw);
+  background: rgba(16, 15, 13, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  border-radius: 12px;
+  padding: 14px 16px 12px;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  z-index: 15;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+}
+
+.cd-sleeve.is-open {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.cd-sleeve-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.mini-disc {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 234, 0.3);
+  background:
+    radial-gradient(circle, rgba(16, 15, 13, 0.95) 0 19%, rgba(244, 241, 234, 0.35) 20% 24%, transparent 25%),
+    conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.22),
+      rgba(170, 210, 255, 0.12),
+      rgba(255, 255, 255, 0.34),
+      rgba(255, 215, 175, 0.16),
+      rgba(255, 255, 255, 0.22)
+    );
+}
+
+.mini-disc.is-spinning {
+  animation: spin 3.2s linear infinite;
+}
+
+.cd-now {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cd-now-title {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cd-now-time {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-sleeve-close {
+  background: none;
+  border: 0;
+  color: var(--ink-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.cd-sleeve-close:hover {
+  color: var(--ink);
+}
+
+/* Hairline scrub bar */
+.cd-progress {
+  width: 100%;
+  height: 14px;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.cd-progress::before {
+  content: "";
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: rgba(244, 241, 234, 0.18);
+  border-radius: 999px;
+}
+
+.cd-progress-fill {
+  position: absolute;
+  left: 16px;
+  height: 2px;
+  width: 0%;
+  max-width: calc(100% - 32px);
+  background: var(--ink);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.cd-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.cd-ctrl-btn {
+  background: none;
+  border: 0;
+  color: rgba(244, 241, 234, 0.65);
+  font-size: 11px;
+  letter-spacing: -1px;
+  cursor: pointer;
+  padding: 4px 6px;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.cd-ctrl-btn:hover {
+  color: var(--ink);
+}
+
+.cd-play-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 234, 0.28);
+  color: var(--ink);
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0;
+}
+
+.cd-play-btn:hover {
+  border-color: rgba(244, 241, 234, 0.65);
+}
+
+.track-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 1px solid rgba(244, 241, 234, 0.1);
+  padding-top: 8px;
+}
+
+.track-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: rgba(244, 241, 234, 0.72);
+  font-size: 12px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.track-btn:hover {
+  background: rgba(244, 241, 234, 0.07);
+  color: var(--ink);
+}
+
+.track-btn.is-active {
+  background: rgba(244, 241, 234, 0.12);
+  color: var(--ink);
+}
+
+.track-num {
+  font-size: 10px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Physical Light Controls (zero-chrome affordances) */
+.skylight-hotspot {
+  left: 30%;
+  top: 0%;
+  width: 46%;
+  height: 12%;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.lamp-hotspot {
+  top: 4%;
+  width: 8%;
+  height: 18%;
+  border-radius: 50%;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.lamp-left {
+  left: 19.2%;
+}
+
+.lamp-center {
+  left: 42.5%;
+}
+
+.lamp-right {
+  left: 72.0%;
+}
+
+.switch-hotspot {
+  left: 92.6%;
+  top: 56%;
+  width: 5.2%;
+  height: 18%;
+  z-index: 4;
+  cursor: pointer;
+}
+
+/* Photobook on the wood coffee table */
+.book-hotspot {
+  left: 72.5%;
+  top: 75.5%;
+  width: 9.2%;
+  height: 7.5%;
+  z-index: 4;
+  cursor: pointer;
+}
+
+/* Gallery / Contact Sheet Overlay */
+.gallery-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 12, 10, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 4vw, 48px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 30;
+  overflow-y: auto;
+}
+
+.gallery-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.gallery-title {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  color: var(--ink-muted);
+}
+
+.gallery-close,
+.lightbox-close {
+  background: none;
+  border: 0;
+  color: var(--ink-muted);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s ease;
+}
+
+.gallery-close:hover,
+.lightbox-close:hover {
+  color: var(--ink);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  align-items: center;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-2px);
+}
+
+.gallery-item img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  background: rgba(244, 241, 234, 0.03);
+  border-radius: 2px;
+  display: block;
+}
+
+.gallery-item span {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+/* Single Photo Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 12, 10, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 6vw, 72px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 40;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+}
+
+.lightbox-figure {
+  max-width: min(74vw, 900px);
+  max-height: 74vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-figure img {
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+}
+
+.lightbox-figure figcaption {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: rgba(244, 241, 234, 0.45);
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 16px;
+  transition: color 0.2s ease;
+}
+
+.lightbox-nav:hover {
+  color: var(--ink);
+}
+
+.lightbox-prev {
+  left: 12px;
+}
+
+.lightbox-next {
+  right: 12px;
+}
+
+/* Quiet Signature & Live Playback Whisper */
+.room-hud {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Bench-rim listen control — matches DAVID GOEB wall title typography & ink */
+.bench-listen {
+  position: absolute;
+  left: 50%;
+  top: 71.7%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 3px 10px;
+  font-family: inherit;
+  font-size: clamp(9px, 0.78vw, 11px);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(238, 232, 220, 0.72);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
+  cursor: pointer;
+  z-index: 6;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.bench-listen:hover {
+  color: rgba(250, 246, 238, 0.96);
+}
+
+.bench-listen.is-playing {
+  color: rgba(240, 235, 224, 0.88);
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+/* Mobile polish: keep room centered, crisp, and effortlessly tappable on phones */
+@media (max-width: 768px) {
+  .room-stage {
+    width: 100vw;
+    height: calc(100vw * 9 / 16);
+  }
+
+  .wall-title {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+    padding: 4px 8px;
+  }
+
+  .bench-listen {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    padding: 8px 14px;
+  }
+
+  .bench-listen.is-playing {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .lightbox-figure {
+    max-width: 92vw;
+    max-height: 78vh;
+  }
+
+  .lightbox-figure img {
+    max-height: 72vh;
+  }
+
+  .lightbox-nav {
+    font-size: 32px;
+    padding: 10px;
+  }
+
+  .cd-sleeve {
+    position: fixed;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: min(320px, 92vw);
+  }
+}
+
+.hud-play-icon {
+  font-size: 9px;
+  line-height: 1;
+}
+
+.bench-listen.is-playing .hud-play-icon {
+  display: none;
+}
+
+.eq-bars {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 9px;
+}
+
+.bench-listen.is-playing .eq-bars {
+  display: inline-flex;
+}
+
+.eq-bars i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 1px;
+  animation: eqBounce 1.1s ease-in-out infinite;
+}
+
+.eq-bars i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.eq-bars i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    height: 3px;
+  }
+  50% {
+    height: 10px;
+  }
+}
+
+.hud-brand {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(244, 241, 234, 0.42);
+}

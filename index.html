@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>David Goeb — Studio Gallery</title>
+  <link rel="stylesheet" href="styles.css?v=29" />
+</head>
+<body>
+  <main class="viewport">
+    <div class="room-stage" id="roomStage">
+      <!-- Stacked Room Lighting Plates (cache-busted for blank wall) -->
+      <img src="public/room/room-day.jpg?v=2" alt="Studio gallery in daylight" class="room-plate is-active" data-mood="day" />
+      <img src="public/room/room-amber.jpg?v=2" alt="Studio gallery in warm afternoon light" class="room-plate" data-mood="amber" />
+      <img src="public/room/room-night.jpg?v=2" alt="Studio gallery in evening pendant light" class="room-plate" data-mood="night" />
+
+      <!-- Faint Film Grain Overlay -->
+      <div class="film-grain" aria-hidden="true"></div>
+
+      <!-- Quiet Gallery Exhibition Title centered on concrete wall above the 3 prints -->
+      <button class="wall-title" id="brandBtn" type="button" aria-label="About David Goeb">DAVID GOEB</button>
+
+      <!-- True-Aspect-Ratio Archival Prints Mounted Directly on Bare Concrete Wall -->
+      <div class="gallery-wall">
+        <button class="wall-print wall-print-btn" id="frameLeft" type="button" aria-label="View left gallery photo">
+          <img class="print-img" id="frameLeftImg" src="" alt="" />
+        </button>
+
+        <button class="wall-print wall-print-btn" id="frameMiddle" type="button" aria-label="View middle gallery photo">
+          <img class="print-img" id="frameMiddleImg" src="" alt="" />
+        </button>
+
+        <button class="wall-print wall-print-btn" id="frameRight" type="button" aria-label="View right gallery photo">
+          <img class="print-img" id="frameRightImg" src="" alt="" />
+        </button>
+      </div>
+
+      <!-- Casual Leaning Postcard Portrait beside the Fujifilm Camera on the Left Bench -->
+      <button class="hotspot postcard-hotspot" id="postcardBtn" type="button" aria-label="About David Goeb">
+        <img src="public/photos/portrait.jpg?v=2" alt="David Goeb with Fujifilm camera" class="postcard-img" />
+      </button>
+
+      <!-- Minimal About Card (music keeps playing) -->
+      <section class="about-overlay" id="aboutOverlay" aria-hidden="true" role="dialog" aria-label="About David Goeb">
+        <div class="about-card">
+          <button class="about-close" id="aboutClose" type="button" aria-label="Close about card">&times;</button>
+          <img src="public/photos/portrait.jpg?v=2" alt="David Goeb with Fujifilm camera" class="about-portrait" />
+          <div class="about-body">
+            <h2>David Goeb</h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- Soft Warm Ambient Glow around the Listening Station (only visible while playing) -->
+      <div class="audio-glow" id="audioGlow" aria-hidden="true"></div>
+
+      <!-- Hotspot 3: Turntable & Upright CD Player -->
+      <button class="hotspot turntable-hotspot" id="turntableBtn" type="button" aria-label="Play or pause music"></button>
+      <button class="hotspot cd-hotspot" id="cdPlayerBtn" type="button" aria-label="Open CD player" aria-expanded="false"></button>
+
+      <!-- Hotspot 4: Wall Fan (ambient room tone toggle) -->
+      <button class="hotspot fan-hotspot" id="fanBtn" type="button" aria-label="Toggle subtle ambient room tone" aria-pressed="true"></button>
+
+      <!-- Hotspot 5: Photobook on the wood coffee table (opens full gallery) -->
+      <button class="hotspot book-hotspot" id="bookBtn" type="button" aria-label="Open photo gallery"></button>
+
+      <!-- Minimal Full-Screen Gallery / Contact Sheet Overlay (music keeps playing) -->
+      <section class="gallery-overlay" id="galleryOverlay" aria-hidden="true" role="dialog" aria-label="Photo gallery">
+        <div class="gallery-header">
+          <span class="gallery-title">archive</span>
+          <button class="gallery-close" id="galleryClose" type="button" aria-label="Close gallery">&times;</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <!-- Single Photo Lightbox -->
+      <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photo">&#8249;</button>
+        <figure class="lightbox-figure">
+          <img id="lightboxImg" src="" alt="" />
+          <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next photo">&#8250;</button>
+      </div>
+
+      <!-- Sleek Translucent Mini-CD Listening Sleeve -->
+      <aside class="cd-sleeve" id="cdSleeve" aria-hidden="true">
+        <div class="cd-sleeve-top">
+          <div class="mini-disc" id="miniDisc" aria-hidden="true"></div>
+          <div class="cd-now">
+            <span class="cd-now-title" id="cdNowTitle">Not My Sun — Lowfi Remix</span>
+            <span class="cd-now-time" id="cdNowTime">0:00 / 0:00</span>
+          </div>
+          <button class="cd-sleeve-close" id="cdSleeveClose" type="button" aria-label="Close player">&times;</button>
+        </div>
+
+        <button class="cd-progress" id="cdProgress" type="button" aria-label="Seek track">
+          <span class="cd-progress-fill" id="cdProgressFill"></span>
+        </button>
+
+        <div class="cd-controls">
+          <button class="cd-ctrl-btn" id="cdPrevBtn" type="button" aria-label="Previous track">&#9664;&#9664;</button>
+          <button class="cd-ctrl-btn cd-play-btn" id="cdPlayBtn" type="button" aria-label="Play or pause">&#9654;</button>
+          <button class="cd-ctrl-btn" id="cdNextBtn" type="button" aria-label="Next track">&#9654;&#9654;</button>
+        </div>
+
+        <ul class="track-list" id="trackList"></ul>
+      </aside>
+
+      <!-- Physical Light Controls: Skylight & Pendant Lamps -->
+      <button class="hotspot skylight-hotspot" id="skylightBtn" type="button" aria-label="Toggle afternoon light from the skylight"></button>
+      <button class="hotspot lamp-hotspot lamp-left" data-lamp type="button" aria-label="Toggle overhead pendant lamps"></button>
+      <button class="hotspot lamp-hotspot lamp-center" data-lamp type="button" aria-label="Toggle overhead pendant lamps"></button>
+      <button class="hotspot lamp-hotspot lamp-right" data-lamp type="button" aria-label="Toggle overhead pendant lamps"></button>
+      <button class="hotspot switch-hotspot" data-lamp type="button" aria-label="Flip wall light switch"></button>
+
+      <!-- Engraved Bench-Rim Listen Control (sits directly under turntable & CD player) -->
+      <button class="bench-listen" id="hudPlaying" type="button" aria-label="Listen to music">
+        <span class="hud-play-icon" id="hudPlayIcon" aria-hidden="true">&#9656;</span>
+        <span class="eq-bars" id="hudEqBars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="hudPlayingText">listen</span>
+      </button>
+    </div>
+  </main>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <script src="app.js?v=23"></script>
+</body>
+</html>
