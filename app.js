@@ -539,9 +539,11 @@ if (mobilePrintImg) {
   mobilePrintBtn.addEventListener("click", () => openLightbox(mobileIdx));
   mobilePrevBtn.addEventListener("click", () => showMobilePhoto(mobileIdx - 1));
   mobileNextBtn.addEventListener("click", () => showMobilePhoto(mobileIdx + 1));
-  mobileArchiveBtn.addEventListener("click", () => {
-    document.getElementById("mobileBasement").scrollIntoView({ behavior: "smooth" });
-  });
+  if (mobileArchiveBtn) {
+    mobileArchiveBtn.addEventListener("click", () => {
+      document.getElementById("mobileBasement").scrollIntoView({ behavior: "smooth" });
+    });
+  }
 
   // Render all 12 uncropped prints onto the lower warehouse concrete wall
   const basementWall = document.getElementById("mobileBasementWall");
