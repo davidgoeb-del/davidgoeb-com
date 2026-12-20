@@ -511,7 +511,9 @@ const mobileListenBtn = document.getElementById("mobileListenBtn");
 const mobileArchiveBtn = document.getElementById("mobileArchiveBtn");
 const mobileStage = document.getElementById("mobileStage");
 
-let mobileIdx = leftIndex;
+// Open mobile directly on the vertical Umeda Sky Building mist shot (photo-08.jpg)
+const mistPhotoIdx = PHOTOS.findIndex((p) => p.src.includes("photo-08.jpg"));
+let mobileIdx = mistPhotoIdx >= 0 ? mistPhotoIdx : 0;
 
 function showMobilePhoto(idx, fade = true) {
   mobileIdx = (idx + PHOTOS.length) % PHOTOS.length;
