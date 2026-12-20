@@ -90,7 +90,12 @@ function setMood(mood) {
   }
   const stage = document.getElementById("roomStage");
   if (stage) stage.dataset.activeMood = mood;
+  const mobileRoom = document.getElementById("mobileRoom");
+  if (mobileRoom) mobileRoom.dataset.activeMood = mood;
   plates.forEach((plate) => {
+    plate.classList.toggle("is-active", plate.dataset.mood === mood);
+  });
+  document.querySelectorAll(".mobile-plate").forEach((plate) => {
     plate.classList.toggle("is-active", plate.dataset.mood === mood);
   });
 }
@@ -237,6 +242,12 @@ function updatePlayerUI() {
   cdNowTitle.textContent = current.title;
   hudPlaying.classList.toggle("is-playing", isPlaying);
   hudPlayingText.textContent = isPlaying ? current.title : "listen";
+  const mobileListenBtn = document.getElementById("mobileListenBtn");
+  const mobileListenText = document.getElementById("mobileListenText");
+  if (mobileListenBtn && mobileListenText) {
+    mobileListenBtn.classList.toggle("is-playing", isPlaying);
+    mobileListenText.textContent = isPlaying ? current.title : "listen";
+  }
   renderTrackList();
 }
 
@@ -487,3 +498,71 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") showLightboxPhoto(lightboxIndex + 1);
   }
 });
+
+// Portrait Mobile Room controls & swipe gestures
+const mobileLightBtn = document.getElementById("mobileLightBtn");
+const mobileBrandBtn = document.getElementById("mobileBrandBtn");
+const mobilePrintBtn = document.getElementById("mobilePrintBtn");
+const mobilePrintImg = document.getElementById("mobilePrintImg");
+const mobilePrevBtn = document.getElementById("mobilePrevBtn");
+const mobileNextBtn = document.getElementById("mobileNextBtn");
+const mobileCounter = document.getElementById("mobileCounter");
+const mobileListenBtn = document.getElementById("mobileListenBtn");
+const mobileArchiveBtn = document.getElementById("mobileArchiveBtn");
+const mobileStage = document.getElementById("mobileStage");
+
+let mobileIdx = leftIndex;
+
+function showMobilePhoto(idx, fade = true) {
+  mobileIdx = (idx + PHOTOS.length) % PHOTOS.length;
+  const item = PHOTOS[mobileIdx];
+  mobileCounter.textContent = `${String(mobileIdx + 1).padStart(2, "0")} / ${String(PHOTOS.length).padStart(2, "0")}`;
+  if (!fade) {
+    mobilePrintImg.src = item.src;
+    return;
+  }
+  mobilePrintImg.style.opacity = "0";
+  setTimeout(() => {
+    mobilePrintImg.src = item.src;
+    mobilePrintImg.style.opacity = "1";
+  }, 180);
+}
+
+if (mobilePrintImg) {
+  showMobilePhoto(mobileIdx, false);
+  mobileLightBtn.addEventListener("click", cycleMood);
+  mobileBrandBtn.addEventListener("click", openAbout);
+  mobilePrintBtn.addEventListener("click", () => openLightbox(mobileIdx));
+  mobilePrevBtn.addEventListener("click", () => showMobilePhoto(mobileIdx - 1));
+  mobileNextBtn.addEventListener("click", () => showMobilePhoto(mobileIdx + 1));
+  mobileArchiveBtn.addEventListener("click", openGallery);
+  mobileListenBtn.addEventListener("click", () => {
+    if (activeTrackIndex < 0) {
+      playTrack(0);
+      return;
+    }
+    const isOpen = cdSleeve.classList.toggle("is-open");
+    cdSleeve.setAttribute("aria-hidden", String(!isOpen));
+    cdPlayerBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  // Thumb swipe left/right to walk through the gallery
+  let touchStartX = 0;
+  mobileStage.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    },
+    { passive: true }
+  );
+  mobileStage.addEventListener(
+    "touchend",
+    (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        showMobilePhoto(dx < 0 ? mobileIdx + 1 : mobileIdx - 1);
+      }
+    },
+    { passive: true }
+  );
+}
