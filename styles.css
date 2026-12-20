@@ -891,19 +891,38 @@ body {
   }
 }
 
-/* Portrait Mobile Room (completely hidden on desktop & landscape) */
-.mobile-room {
+/* Portrait Mobile Warehouse (completely hidden on desktop & landscape) */
+.mobile-scroll {
   display: none;
 }
 
 @media (max-width: 768px) and (orientation: portrait) {
+  html,
+  body {
+    overflow: hidden;
+    height: 100%;
+  }
+
   .viewport {
     display: none;
   }
 
-  .mobile-room {
+  .mobile-scroll {
+    display: block;
     position: fixed;
     inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    background: #23211e;
+  }
+
+  .mobile-room {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1093,6 +1112,115 @@ body {
 
   .mobile-archive-btn {
     color: rgba(242, 236, 224, 0.72);
+  }
+
+  /* Floor 2: Lower Concrete Warehouse Gallery */
+  .mobile-basement {
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(120, 114, 102, 0.16) 0%, transparent 55%),
+      linear-gradient(180deg, #1d1b18 0%, #2a2723 30%, #23211e 100%);
+    padding: 44px 20px max(60px, env(safe-area-inset-bottom));
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .mobile-scroll[data-active-mood="amber"] .mobile-basement {
+    background:
+      radial-gradient(ellipse at 70% 10%, rgba(196, 152, 92, 0.16) 0%, transparent 55%),
+      linear-gradient(180deg, #1e1b17 0%, #2d2821 35%, #23201b 100%);
+  }
+
+  .mobile-scroll[data-active-mood="night"] .mobile-basement {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(145, 130, 108, 0.1) 0%, transparent 50%),
+      linear-gradient(180deg, #12110f 0%, #191815 45%, #12110f 100%);
+  }
+
+  .mobile-basement-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .mobile-basement-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 34px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(242, 236, 224, 0.1);
+  }
+
+  .mobile-basement-label {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(242, 236, 224, 0.52);
+  }
+
+  .mobile-top-btn {
+    background: none;
+    border: 0;
+    padding: 6px 4px;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(242, 236, 224, 0.72);
+    cursor: pointer;
+  }
+
+  .mobile-basement-wall {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .basement-print-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .basement-print-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 70vh;
+    padding: 7px;
+    background: #d2cbc0;
+    outline: 1px solid rgba(58, 49, 40, 0.34);
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.42),
+      0 1px 3px rgba(0, 0, 0, 0.32);
+    filter: brightness(0.92) contrast(0.98) saturate(0.94);
+    transition: filter 1.2s ease;
+  }
+
+  .mobile-scroll[data-active-mood="night"] .basement-print-img {
+    filter: brightness(0.8) contrast(1.04) sepia(0.06) saturate(0.88);
+  }
+
+  .mobile-basement-foot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    margin-top: 44px;
   }
 }
 

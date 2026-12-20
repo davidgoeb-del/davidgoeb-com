@@ -92,6 +92,8 @@ function setMood(mood) {
   if (stage) stage.dataset.activeMood = mood;
   const mobileRoom = document.getElementById("mobileRoom");
   if (mobileRoom) mobileRoom.dataset.activeMood = mood;
+  const mobileScroll = document.getElementById("mobileScroll");
+  if (mobileScroll) mobileScroll.dataset.activeMood = mood;
   plates.forEach((plate) => {
     plate.classList.toggle("is-active", plate.dataset.mood === mood);
   });
@@ -537,7 +539,30 @@ if (mobilePrintImg) {
   mobilePrintBtn.addEventListener("click", () => openLightbox(mobileIdx));
   mobilePrevBtn.addEventListener("click", () => showMobilePhoto(mobileIdx - 1));
   mobileNextBtn.addEventListener("click", () => showMobilePhoto(mobileIdx + 1));
-  mobileArchiveBtn.addEventListener("click", openGallery);
+  mobileArchiveBtn.addEventListener("click", () => {
+    document.getElementById("mobileBasement").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Render all 12 uncropped prints onto the lower warehouse concrete wall
+  const basementWall = document.getElementById("mobileBasementWall");
+  const mobileScrollEl = document.getElementById("mobileScroll");
+  const mobileTopBtn = document.getElementById("mobileTopBtn");
+  const mobileFootTopBtn = document.getElementById("mobileFootTopBtn");
+
+  if (basementWall) {
+    GALLERY_PHOTOS.forEach((photo, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "basement-print-btn";
+      btn.innerHTML = `<img class="basement-print-img" src="${photo.src}" alt="Photograph by David Goeb" loading="lazy" />`;
+      btn.addEventListener("click", () => openLightbox(idx));
+      basementWall.appendChild(btn);
+    });
+  }
+
+  const scrollUp = () => mobileScrollEl.scrollTo({ top: 0, behavior: "smooth" });
+  if (mobileTopBtn) mobileTopBtn.addEventListener("click", scrollUp);
+  if (mobileFootTopBtn) mobileFootTopBtn.addEventListener("click", scrollUp);
   mobileListenBtn.addEventListener("click", () => {
     if (activeTrackIndex < 0) {
       playTrack(0);

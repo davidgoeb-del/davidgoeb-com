@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>David Goeb — Studio Gallery</title>
-  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="stylesheet" href="styles.css?v=33" />
 </head>
 <body>
   <main class="viewport">
@@ -126,42 +126,58 @@
 
   <audio id="audioPlayer" preload="metadata"></audio>
 
-  <!-- Dedicated Portrait Mobile Room (hidden on desktop — zero impact on desktop layout) -->
-  <section class="mobile-room" id="mobileRoom" data-active-mood="day" aria-label="David Goeb mobile studio gallery">
-    <img src="public/room/room-day.jpg?v=2" alt="" class="mobile-plate is-active" data-mood="day" aria-hidden="true" />
-    <img src="public/room/room-amber.jpg?v=2" alt="" class="mobile-plate" data-mood="amber" aria-hidden="true" />
-    <img src="public/room/room-night.jpg?v=2" alt="" class="mobile-plate" data-mood="night" aria-hidden="true" />
-    <div class="mobile-scrim" aria-hidden="true"></div>
-    <div class="film-grain" aria-hidden="true"></div>
+  <!-- Dedicated Portrait Mobile Warehouse (hidden on desktop — zero impact on desktop layout) -->
+  <div class="mobile-scroll" id="mobileScroll" data-active-mood="day">
+    <!-- Floor 1: Ground / Listening Room -->
+    <section class="mobile-room" id="mobileRoom" data-active-mood="day" aria-label="David Goeb mobile studio gallery">
+      <img src="public/room/room-day.jpg?v=2" alt="" class="mobile-plate is-active" data-mood="day" aria-hidden="true" />
+      <img src="public/room/room-amber.jpg?v=2" alt="" class="mobile-plate" data-mood="amber" aria-hidden="true" />
+      <img src="public/room/room-night.jpg?v=2" alt="" class="mobile-plate" data-mood="night" aria-hidden="true" />
+      <div class="mobile-scrim" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
 
-    <!-- Tap ceiling/skylight to shift day -> amber -> night -->
-    <button class="mobile-light-tap" id="mobileLightBtn" type="button" aria-label="Change room lighting"></button>
+      <!-- Tap ceiling/skylight to shift day -> amber -> night -->
+      <button class="mobile-light-tap" id="mobileLightBtn" type="button" aria-label="Change room lighting"></button>
 
-    <header class="mobile-header">
-      <button class="mobile-title" id="mobileBrandBtn" type="button" aria-label="About David Goeb">DAVID GOEB</button>
-    </header>
+      <header class="mobile-header">
+        <button class="mobile-title" id="mobileBrandBtn" type="button" aria-label="About David Goeb">DAVID GOEB</button>
+      </header>
 
-    <div class="mobile-stage" id="mobileStage">
-      <button class="mobile-print-btn" id="mobilePrintBtn" type="button" aria-label="View photograph">
-        <img class="mobile-print-img" id="mobilePrintImg" src="" alt="Photograph by David Goeb" />
-      </button>
-      <div class="mobile-swipe-hint">
-        <button class="mobile-step" id="mobilePrevBtn" type="button" aria-label="Previous photo">&#8249;</button>
-        <span class="mobile-counter" id="mobileCounter">01 / 12</span>
-        <button class="mobile-step" id="mobileNextBtn" type="button" aria-label="Next photo">&#8250;</button>
+      <div class="mobile-stage" id="mobileStage">
+        <button class="mobile-print-btn" id="mobilePrintBtn" type="button" aria-label="View photograph">
+          <img class="mobile-print-img" id="mobilePrintImg" src="" alt="Photograph by David Goeb" />
+        </button>
+        <div class="mobile-swipe-hint">
+          <button class="mobile-step" id="mobilePrevBtn" type="button" aria-label="Previous photo">&#8249;</button>
+          <span class="mobile-counter" id="mobileCounter">01 / 12</span>
+          <button class="mobile-step" id="mobileNextBtn" type="button" aria-label="Next photo">&#8250;</button>
+        </div>
       </div>
-    </div>
 
-    <footer class="mobile-footer">
-      <button class="mobile-action" id="mobileListenBtn" type="button" aria-label="Listen to music">
-        <span class="hud-play-icon" aria-hidden="true">&#9656;</span>
-        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="mobileListenText">listen</span>
-      </button>
-      <button class="mobile-action mobile-archive-btn" id="mobileArchiveBtn" type="button" aria-label="Open photo gallery">gallery</button>
-    </footer>
-  </section>
+      <footer class="mobile-footer">
+        <button class="mobile-action" id="mobileListenBtn" type="button" aria-label="Listen to music">
+          <span class="hud-play-icon" aria-hidden="true">&#9656;</span>
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="mobileListenText">listen</span>
+        </button>
+        <button class="mobile-action mobile-archive-btn" id="mobileArchiveBtn" type="button" aria-label="Scroll down to gallery">↓ gallery</button>
+      </footer>
+    </section>
 
-  <script src="app.js?v=32"></script>
+    <!-- Floor 2: Lower Concrete Warehouse Gallery (scroll straight down — music keeps playing) -->
+    <section class="mobile-basement" id="mobileBasement" aria-label="Lower warehouse gallery">
+      <div class="mobile-basement-grain" aria-hidden="true"></div>
+      <div class="mobile-basement-head">
+        <span class="mobile-basement-label">lower level</span>
+        <button class="mobile-top-btn" id="mobileTopBtn" type="button" aria-label="Back upstairs">↑ room</button>
+      </div>
+      <div class="mobile-basement-wall" id="mobileBasementWall"></div>
+      <div class="mobile-basement-foot">
+        <button class="mobile-top-btn" id="mobileFootTopBtn" type="button" aria-label="Back upstairs">↑ back to room</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js?v=33"></script>
 </body>
 </html>
