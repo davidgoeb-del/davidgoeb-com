@@ -501,6 +501,15 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// Deter casual right-click / long-press saving and dragging of gallery photographs
+document.addEventListener("contextmenu", (e) => {
+  if (e.target.tagName === "IMG") e.preventDefault();
+});
+
+document.addEventListener("dragstart", (e) => {
+  if (e.target.tagName === "IMG") e.preventDefault();
+});
+
 // Portrait Mobile Room controls & swipe gestures
 const mobileLightBtn = document.getElementById("mobileLightBtn");
 const mobileBrandBtn = document.getElementById("mobileBrandBtn");

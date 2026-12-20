@@ -43,6 +43,19 @@ body {
   user-select: none;
 }
 
+/* Deter casual right-click, drag-save, and iOS long-press image saving */
+.print-img,
+.mobile-print-img,
+.studio-room-img,
+.postcard-img,
+.about-portrait,
+.gallery-item img,
+.lightbox-figure img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
 .room-plate {
   position: absolute;
   inset: 0;
