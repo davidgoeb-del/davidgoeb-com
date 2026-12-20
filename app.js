@@ -555,16 +555,32 @@ if (mobilePrintImg) {
     });
   }
 
-  // Build individual full-screen concrete studio rooms below (one photo per room, no CD player)
+  // Build curated lower concrete studio rooms (2-3 prints per room — scales effortlessly as photos grow)
   const mobileRoomsEl = document.getElementById("mobileRooms");
   const mobileScrollEl = document.getElementById("mobileScroll");
 
   if (mobileRoomsEl) {
+    const homeIds = new Set([mobileIdx, sidePhotoIdx]);
     const otherPhotos = GALLERY_PHOTOS.map((photo, idx) => ({ photo, idx })).filter(
-      (entry) => entry.idx !== mobileIdx
+      (entry) => !homeIds.has(entry.idx)
     );
 
-    otherPhotos.forEach((entry, roomNum) => {
+    const makePrintBtn = (entry) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "studio-room-print-btn";
+      btn.setAttribute("aria-label", "View photograph");
+      btn.innerHTML = `<img class="studio-room-img" src="${entry.photo.src}" alt="Photograph by David Goeb" loading="lazy" />`;
+      btn.addEventListener("click", () => openLightbox(entry.idx));
+      return btn;
+    };
+
+    const chunks = [];
+    for (let i = 0; i < otherPhotos.length; i += 3) {
+      chunks.push(otherPhotos.slice(i, i + 3));
+    }
+
+    chunks.forEach((group, roomNum) => {
       const room = document.createElement("section");
       room.className = `studio-room room-var-${roomNum % 4}`;
       room.setAttribute("aria-label", `Gallery room ${roomNum + 2}`);
@@ -588,17 +604,38 @@ if (mobilePrintImg) {
       grain.className = "studio-room-grain";
       grain.setAttribute("aria-hidden", "true");
 
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "studio-room-print-btn";
-      btn.setAttribute("aria-label", "View photograph");
-      btn.innerHTML = `<img class="studio-room-img" src="${entry.photo.src}" alt="Photograph by David Goeb" loading="lazy" />`;
-      btn.addEventListener("click", () => openLightbox(entry.idx));
+      const cluster = document.createElement("div");
+      cluster.className = "studio-room-cluster";
+
+      if (group.length === 1) {
+        cluster.appendChild(makePrintBtn(group[0]));
+      } else if (group.length === 2) {
+        const row = document.createElement("div");
+        row.className = "studio-room-row";
+        row.appendChild(makePrintBtn(group[0]));
+        row.appendChild(makePrintBtn(group[1]));
+        cluster.appendChild(row);
+      } else {
+        // Alternate top/bottom hero so each room feels naturally curated
+        const row = document.createElement("div");
+        row.className = "studio-room-row";
+        if (roomNum % 2 === 0) {
+          cluster.appendChild(makePrintBtn(group[0]));
+          row.appendChild(makePrintBtn(group[1]));
+          row.appendChild(makePrintBtn(group[2]));
+          cluster.appendChild(row);
+        } else {
+          row.appendChild(makePrintBtn(group[0]));
+          row.appendChild(makePrintBtn(group[1]));
+          cluster.appendChild(row);
+          cluster.appendChild(makePrintBtn(group[2]));
+        }
+      }
 
       room.appendChild(scrim);
-      room.appendChild(btn);
+      room.appendChild(cluster);
 
-      if (roomNum === otherPhotos.length - 1) {
+      if (roomNum === chunks.length - 1) {
         const backBtn = document.createElement("button");
         backBtn.type = "button";
         backBtn.className = "studio-room-top";
