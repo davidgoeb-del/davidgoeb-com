@@ -404,16 +404,17 @@ body {
   filter: brightness(0.76) contrast(1.04) sepia(0.06) saturate(0.86);
 }
 
-/* Sketch A — Museum Pair shifted gently left on Desktop Floor 1 */
+/* Sketch A — Museum Pair shifted left of turntable on Desktop Floor 1 */
 .gallery-wall.gallery-two-bay {
-  left: 16%;
-  right: 34%;
+  left: 18.5%;
+  right: auto;
+  width: 40%;
   top: 28.5%;
   height: 27.5%;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 5%;
+  justify-content: flex-start;
+  gap: 6%;
   pointer-events: none;
 }
 
