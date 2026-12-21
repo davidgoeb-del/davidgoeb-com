@@ -402,38 +402,49 @@ body {
   filter: brightness(0.76) contrast(1.04) sepia(0.06) saturate(0.86);
 }
 
-/* Curated asymmetric triptych on desktop Floor 1 (matches mobile Floor 1 photo-for-photo) */
-.gallery-wall.gallery-triptych {
-  left: 24%;
-  right: 24%;
-  top: 29.5%;
-  height: 27%;
-  justify-content: center;
-  gap: 5%;
-}
-
-.trip-left {
-  flex: 0 0 auto;
+/* Plan A — 3-Bay Architectural Gallery Wall on Desktop Floor 1
+   Physical bounds for room-day.jpg (1344x756):
+   - Ceiling/beams end ~20%, wall fan bottom ~31% (x=68-74%), hanging plant starts ~81%
+   - Listening gear (turntable/CD) top ~57% (x=44-59%), concrete bench top ~68%
+   Every bay lives strictly inside bare concrete with generous breathing room. */
+.gallery-wall.gallery-three-bay {
+  inset: 0;
+  left: 0;
+  right: 0;
+  top: 0;
   height: 100%;
-}
-
-.trip-right {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10%;
-  height: 100%;
+  display: block;
   pointer-events: none;
 }
 
-.trip-small {
-  flex: 0 1 44%;
-  height: 44%;
+/* Left bay: Umeda mist girl (tall opening hero under left pendant lamp) */
+.gallery-three-bay .bay-left {
+  position: absolute;
+  left: 17.5%;
+  top: 26%;
+  width: 21%;
+  height: 31%;
 }
 
-.trip-small-img {
+/* Center bay: Old man in window (commanding square under DAVID GOEB, clear of turntable/CD) */
+.gallery-three-bay .bay-center {
+  position: absolute;
+  left: 41.5%;
+  top: 30.5%;
+  width: 19%;
+  height: 24%;
+}
+
+/* Right bay: David portrait (smaller quiet note below wall fan, clear of vines & mug) */
+.gallery-three-bay .bay-right {
+  position: absolute;
+  left: 64.5%;
+  top: 34.5%;
+  width: 13.5%;
+  height: 16.5%;
+}
+
+.bay-right-img {
   padding: clamp(3px, 0.4vw, 6px);
 }
 
@@ -1405,7 +1416,12 @@ body {
     color: rgba(242, 236, 224, 0.72);
   }
 
-  /* Lower Studio Rooms — full-screen 100svh lock (never collapses inside #mobileRooms) */
+  /* =========================================================================
+     PHYSICAL ARCHITECTURAL WALL SAFE-ZONES (1344x756 rooms, height: 100svh)
+     Prints live inside absolute top%/bottom% bare-wall boxes so NO phone size
+     (Safari bars, iPhone SE, Pro Max) can ever push a print onto a bench,
+     guitar case, lamp, fan, plant, or cedar beam.
+     ========================================================================= */
   .studio-room {
     position: relative;
     width: 100%;
@@ -1417,8 +1433,8 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    padding: 28vh 22px 36px;
+    justify-content: flex-end;
+    padding: 0 22px 28px;
     overflow: hidden;
     background: #141311;
     box-shadow: inset 0 24px 32px -18px rgba(0, 0, 0, 0.58);
@@ -1461,44 +1477,57 @@ body {
     object-position: 90% 50%;
   }
 
-  .studio-room.room-tatami {
-    padding-top: 34vh;
+  /* Safe-zone boxes (absolute % of real wall photo — never hits furniture/obstacles) */
+  .studio-room.room-white .studio-room-cluster,
+  .studio-room.room-white-left .studio-room-cluster {
+    top: 25%;
+    bottom: 56%;
   }
 
-  .studio-room.room-timber {
-    padding-top: 30vh;
+  .studio-room.room-timber .studio-room-cluster {
+    top: 27%;
+    bottom: 47%;
   }
 
-  .studio-room.room-white,
-  .studio-room.room-white-left {
-    padding-top: 29vh;
+  .studio-room.room-tatami .studio-room-cluster {
+    top: 35%;
+    bottom: 44%;
   }
 
-  .studio-room.room-orig-right {
-    align-items: flex-start;
-    padding: 36vh 22px 26px;
-  }
-
+  /* Floor 6 (room-day.jpg right): fan bottom ~31%, bench top ~68%, hanging vines right edge.
+     Stacked strictly in bare concrete box y=32%–58% (10% clear gap above bench on ALL phones). */
   .studio-room.room-orig-right .studio-room-cluster {
+    left: 6%;
+    right: auto;
+    top: 32%;
+    bottom: 42%;
+    width: 44%;
+    max-width: 44%;
+    transform: none;
     align-items: flex-start;
-    width: auto;
-    max-width: 56vw;
-    margin-left: 2vw;
   }
 
   .studio-room.room-orig-right .studio-room-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
   }
 
-  .studio-room.room-orig-right .studio-room-row .studio-room-img {
-    max-width: 46vw;
-    max-height: 15.5vh;
+  .studio-room.room-orig-right .studio-room-print-btn {
+    flex: 0 1 46%;
+    width: 100%;
+    min-height: 0;
+    height: 46%;
+    justify-content: flex-start;
   }
 
-  .studio-room.room-orig-right .studio-room-top {
-    align-self: center;
+  .studio-room.room-orig-right .studio-room-img {
+    max-width: 100%;
+    max-height: 100%;
+    padding: 3px;
   }
 
   /* Match ambient time-of-day mood gently across single-plate rooms (never crush to black) */
@@ -1535,14 +1564,17 @@ body {
   }
 
   .studio-room-cluster {
-    position: relative;
+    position: absolute;
+    left: 11%;
+    right: 11%;
+    top: 28%;
+    bottom: 48%;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 12px;
-    width: 100%;
-    max-width: 76vw;
   }
 
   .studio-room-row {
@@ -1551,11 +1583,17 @@ body {
     justify-content: center;
     gap: 14px;
     width: 100%;
+    height: 100%;
+    min-height: 0;
   }
 
   .studio-room-print-btn {
     position: relative;
     z-index: 2;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
     background: none;
     border: 0;
     padding: 0;
@@ -1569,8 +1607,8 @@ body {
     display: block;
     width: auto;
     height: auto;
-    max-width: 52vw;
-    max-height: 14vh;
+    max-width: 100%;
+    max-height: 100%;
     padding: 4px;
     background: #d2cbc0;
     outline: 1px solid rgba(58, 49, 40, 0.34);
@@ -1582,8 +1620,8 @@ body {
   }
 
   .studio-room-row .studio-room-img {
-    max-width: 38vw;
-    max-height: 19vh;
+    max-width: 100%;
+    max-height: 100%;
     padding: 4px;
   }
 

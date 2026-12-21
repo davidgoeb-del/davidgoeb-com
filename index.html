@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>David Goeb — Studio Gallery</title>
-  <link rel="stylesheet" href="styles.css?v=64" />
+  <link rel="stylesheet" href="styles.css?v=65" />
 </head>
 <body>
   <main class="viewport">
@@ -20,20 +20,19 @@
       <!-- Quiet Gallery Exhibition Title centered on concrete wall above the 3 prints -->
       <button class="wall-title" id="brandBtn" type="button" aria-label="About David Goeb">DAVID GOEB</button>
 
-      <!-- True-Aspect-Ratio Archival Prints (matches mobile Floor 1 triptych photo-for-photo) -->
-      <div class="gallery-wall gallery-triptych">
-        <button class="wall-print wall-print-btn trip-left" id="frameMiddle" type="button" aria-label="View Umeda Sky mist photograph">
-          <img class="print-img trip-left-img" id="frameMiddleImg" src="" alt="" />
+      <!-- Physical 3-Bay Gallery Wall (Plan A: one piece per pendant bay, massive concrete breathing room) -->
+      <div class="gallery-wall gallery-three-bay">
+        <button class="wall-print wall-print-btn bay-left" id="frameMiddle" type="button" aria-label="View Umeda Sky mist photograph">
+          <img class="print-img" id="frameMiddleImg" src="" alt="" />
         </button>
 
-        <div class="trip-right">
-          <button class="wall-print wall-print-btn trip-small" id="desktopPortraitBtn" type="button" aria-label="About David Goeb">
-            <img class="print-img trip-small-img" src="public/photos/portrait.jpg?v=2" alt="David Goeb with Fujifilm camera" />
-          </button>
-          <button class="wall-print wall-print-btn trip-small" id="frameLeft" type="button" aria-label="View photograph">
-            <img class="print-img trip-small-img" id="frameLeftImg" src="" alt="" />
-          </button>
-        </div>
+        <button class="wall-print wall-print-btn bay-center" id="frameLeft" type="button" aria-label="View old man looking out the window">
+          <img class="print-img" id="frameLeftImg" src="" alt="" />
+        </button>
+
+        <button class="wall-print wall-print-btn bay-right" id="desktopPortraitBtn" type="button" aria-label="About David Goeb">
+          <img class="print-img bay-right-img" src="public/photos/portrait.jpg?v=2" alt="David Goeb with Fujifilm camera" />
+        </button>
       </div>
 
       <!-- Soft Warm Ambient Glow around the Listening Station (only visible while playing) -->
