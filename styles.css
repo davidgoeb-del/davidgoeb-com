@@ -140,20 +140,48 @@ body {
   outline-color: rgba(40, 34, 28, 0.52);
 }
 
+/* Soft, honest warm-evening lighting (no crushing black filter!) */
 .desktop-room[data-active-mood="amber"] .desktop-room-plate {
-  filter: sepia(0.16) brightness(0.94) saturate(1.06);
+  filter: sepia(0.12) brightness(0.96) saturate(1.04);
 }
 
 .desktop-room[data-active-mood="night"] .desktop-room-plate {
-  filter: brightness(0.56) contrast(1.08) sepia(0.08);
+  filter: brightness(0.82) contrast(1.02) saturate(0.92);
 }
 
 .desktop-room[data-active-mood="amber"] .desktop-room-img {
-  filter: brightness(0.92) contrast(1.0) sepia(0.1) saturate(0.98);
+  filter: brightness(0.93) contrast(1.0) sepia(0.08) saturate(0.98);
 }
 
 .desktop-room[data-active-mood="night"] .desktop-room-img {
-  filter: brightness(0.68) contrast(1.06) sepia(0.08) saturate(0.86);
+  filter: brightness(0.84) contrast(1.02) sepia(0.05) saturate(0.9);
+}
+
+/* Real lamp-position warm glow when evening mode is active */
+.desktop-room.room-timber[data-active-mood="night"] .desktop-room-inner::after {
+  content: "";
+  position: absolute;
+  left: 55%;
+  top: 56%;
+  width: 24%;
+  height: 36%;
+  background: radial-gradient(circle, rgba(255, 208, 132, 0.28) 0%, rgba(255, 184, 96, 0.08) 52%, transparent 74%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.desktop-room.room-tatami[data-active-mood="night"] .desktop-room-inner::after {
+  content: "";
+  position: absolute;
+  left: 58%;
+  top: 58%;
+  width: 22%;
+  height: 32%;
+  background: radial-gradient(circle, rgba(255, 204, 124, 0.28) 0%, rgba(255, 178, 88, 0.08) 52%, transparent 74%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .desktop-room-top {
@@ -1358,13 +1386,13 @@ body {
     padding-top: 30vh;
   }
 
-  /* Match ambient time-of-day mood smoothly across single-plate rooms */
+  /* Match ambient time-of-day mood gently across single-plate rooms (never crush to black) */
   .mobile-scroll[data-active-mood="amber"] .studio-room.room-single .studio-room-plate {
-    filter: sepia(0.16) brightness(0.94) saturate(1.06);
+    filter: sepia(0.12) brightness(0.96) saturate(1.04);
   }
 
   .mobile-scroll[data-active-mood="night"] .studio-room.room-single .studio-room-plate {
-    filter: brightness(0.56) contrast(1.08) sepia(0.08);
+    filter: brightness(0.82) contrast(1.02) saturate(0.92);
   }
 
   .studio-room-scrim {
