@@ -291,10 +291,6 @@ function updatePlayerUI() {
     mobileListenBtn.classList.toggle("is-playing", isPlaying);
     mobileListenText.textContent = isPlaying ? current.title : "listen";
   }
-  const mobilePlayerTap = document.getElementById("mobilePlayerTap");
-  if (mobilePlayerTap) {
-    mobilePlayerTap.classList.toggle("is-playing", isPlaying);
-  }
   renderTrackList();
 }
 

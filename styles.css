@@ -1191,7 +1191,7 @@ body {
     cursor: pointer;
   }
 
-  /* Generous invisible tap target covering the CD player window */
+  /* Clean invisible tap target covering the CD player window */
   .mobile-player-tap {
     position: absolute;
     left: 57%;
@@ -1201,37 +1201,8 @@ body {
     background: transparent;
     border: 0;
     padding: 0;
-    display: grid;
-    place-items: center;
     z-index: 7;
     cursor: pointer;
-  }
-
-  /* Crisp 2px circular ring tightly circling the CD disc window inside the upright silver player */
-  .mobile-cd-ring {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 2px solid rgba(226, 74, 62, 0.78);
-    box-shadow:
-      0 0 10px rgba(226, 74, 62, 0.45),
-      inset 0 0 6px rgba(226, 74, 62, 0.2);
-    animation: hiFiPulse 4.6s ease-in-out infinite;
-    transition: border-color 0.7s ease, box-shadow 0.7s ease;
-    pointer-events: none;
-    transform: translate(-11%, -13%);
-  }
-
-  .mobile-player-tap.is-playing .mobile-cd-ring {
-    border-color: rgba(120, 200, 255, 0.92);
-    box-shadow:
-      0 0 14px rgba(110, 192, 255, 0.65),
-      inset 0 0 8px rgba(120, 200, 255, 0.25);
-  }
-
-  @keyframes hiFiPulse {
-    0%, 100% { opacity: 0.48; }
-    50% { opacity: 1; }
   }
 
   /* Engraved bench-rim LISTEN control on mobile — matches desktop 1:1 */
