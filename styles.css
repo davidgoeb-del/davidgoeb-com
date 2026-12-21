@@ -235,6 +235,7 @@ body {
 .print-img,
 .mobile-print-img,
 .studio-room-img,
+.desktop-room-img,
 .postcard-img,
 .about-portrait,
 .gallery-item img,
@@ -242,6 +243,7 @@ body {
   -webkit-user-drag: none;
   -webkit-touch-callout: none;
   user-select: none;
+  pointer-events: none;
 }
 
 .room-plate {
