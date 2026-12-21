@@ -161,20 +161,31 @@ frameLeftBtn.addEventListener("click", () => openLightbox(leftIndex));
 frameMiddleBtn.addEventListener("click", () => openLightbox(middleIndex));
 if (frameRightBtn) frameRightBtn.addEventListener("click", () => openLightbox(leftIndex));
 
-// Shared 6-floor sequence for BOTH desktop and mobile (exact same room order & photo pairs):
-// Floor 1: Listening Room (Umeda girl, portrait, old man in window)
-// Floor 2: Whitewashed Concrete Loft (mobile crops right: guitar case + speaker)
-// Floor 3: Aged Timber & Plaster Studio (mobile crops right-center: MUJI table, Fuji camera, lamp, chair)
-// Floor 4: Kyoto Tatami Room (mobile crops center: low cedar table, cushions, lantern, shoji)
-// Floor 5: Whitewashed Concrete Loft (mobile crops left: olive tree + MUJI bench w/ throw & book)
-// Floor 6: Main Listening Room bookend (mobile crops right: hanging plant, brick, chair, coffee table, fan; real day/amber/night plates)
+// Shared 6-floor sequence for BOTH desktop and mobile (exact same room order, photo pairs & real 3-time-of-day plates):
 const LOWER_ROOM_SEQUENCE = [
-  { type: "single", src: "public/room/room-white-concrete.jpg?v=2", cls: "room-white", label: "Whitewashed Concrete Loft" },
-  { type: "single", src: "public/room/room-timber-plaster.jpg?v=2", cls: "room-timber", label: "Aged Timber & Plaster Studio" },
-  { type: "single", src: "public/room/room-tatami-kyoto.jpg?v=2", cls: "room-tatami", label: "Kyoto Tatami Room" },
-  { type: "single", src: "public/room/room-white-concrete.jpg?v=2", cls: "room-white-left", label: "Whitewashed Concrete Loft — Olive Tree & Bench" },
+  { type: "trio", base: "public/room/room-white-concrete", cls: "room-white", label: "Whitewashed Concrete Loft" },
+  { type: "trio", base: "public/room/room-timber-plaster", cls: "room-timber", label: "Aged Timber & Plaster Studio" },
+  { type: "trio", base: "public/room/room-tatami-kyoto", cls: "room-tatami", label: "Kyoto Tatami Room" },
+  { type: "trio", base: "public/room/room-white-concrete", cls: "room-white-left", label: "Whitewashed Concrete Loft — Olive Tree & Bench" },
   { type: "orig", cls: "room-orig-right", label: "Main Studio — Reading Corner" },
 ];
+
+function appendRoomMoodPlates(parent, roomDef, plateClass) {
+  ["day", "amber", "night"].forEach((mood) => {
+    const plate = document.createElement("img");
+    if (roomDef.type === "orig") {
+      plate.src = `public/room/room-${mood}.jpg?v=2`;
+    } else {
+      plate.src = mood === "day" ? `${roomDef.base}.jpg?v=2` : `${roomDef.base}-${mood}.jpg?v=2`;
+    }
+    plate.alt = "";
+    plate.dataset.mood = mood;
+    plate.setAttribute("aria-hidden", "true");
+    plate.loading = "lazy";
+    plate.className = plateClass + (mood === currentMood ? " is-active" : "");
+    parent.appendChild(plate);
+  });
+}
 
 // Build lower Desktop Studio Rooms (exact same order & photo pairs as mobile)
 const desktopRoomsEl = document.getElementById("desktopRooms");
@@ -192,33 +203,14 @@ if (desktopRoomsEl) {
     const roomDef = LOWER_ROOM_SEQUENCE[roomNum % LOWER_ROOM_SEQUENCE.length];
     const group = desktopChunks[roomNum] || [];
     const section = document.createElement("section");
-    section.className = `desktop-room ${roomDef.cls}` + (roomDef.type === "single" ? " room-single" : "");
+    section.className = `desktop-room ${roomDef.cls}`;
     section.dataset.activeMood = currentMood;
     section.setAttribute("aria-label", roomDef.label);
 
     const inner = document.createElement("div");
     inner.className = "desktop-room-inner";
 
-    if (roomDef.type === "orig") {
-      ["day", "amber", "night"].forEach((mood) => {
-        const plate = document.createElement("img");
-        plate.src = `public/room/room-${mood}.jpg?v=2`;
-        plate.alt = "";
-        plate.dataset.mood = mood;
-        plate.setAttribute("aria-hidden", "true");
-        plate.loading = "lazy";
-        plate.className = "desktop-room-plate" + (mood === currentMood ? " is-active" : "");
-        inner.appendChild(plate);
-      });
-    } else {
-      const plate = document.createElement("img");
-      plate.src = roomDef.src;
-      plate.alt = "";
-      plate.setAttribute("aria-hidden", "true");
-      plate.loading = "lazy";
-      plate.className = "desktop-room-plate is-active";
-      inner.appendChild(plate);
-    }
+    appendRoomMoodPlates(inner, roomDef, "desktop-room-plate");
 
     const grain = document.createElement("div");
     grain.className = "film-grain";
@@ -678,29 +670,10 @@ if (mobilePrintImg) {
       const roomDef = MOBILE_LOWER_SEQUENCE[roomNum % MOBILE_LOWER_SEQUENCE.length];
       const group = chunks[roomNum] || [];
       const room = document.createElement("section");
-      room.className = `studio-room ${roomDef.cls}` + (roomDef.type === "single" ? " room-single" : "");
+      room.className = `studio-room ${roomDef.cls}`;
       room.setAttribute("aria-label", roomDef.label);
 
-      if (roomDef.type === "orig") {
-        ["day", "amber", "night"].forEach((mood) => {
-          const plate = document.createElement("img");
-          plate.src = `public/room/room-${mood}.jpg?v=2`;
-          plate.alt = "";
-          plate.dataset.mood = mood;
-          plate.setAttribute("aria-hidden", "true");
-          plate.loading = "lazy";
-          plate.className = "studio-room-plate" + (mood === currentMood ? " is-active" : "");
-          room.appendChild(plate);
-        });
-      } else {
-        const plate = document.createElement("img");
-        plate.src = roomDef.src;
-        plate.alt = "";
-        plate.setAttribute("aria-hidden", "true");
-        plate.loading = "lazy";
-        plate.className = "studio-room-plate is-active";
-        room.appendChild(plate);
-      }
+      appendRoomMoodPlates(room, roomDef, "studio-room-plate");
 
       const scrim = document.createElement("div");
       scrim.className = "studio-room-scrim";
