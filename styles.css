@@ -318,20 +318,22 @@ body {
   font-weight: 500;
   letter-spacing: 0.36em;
   text-indent: 0.36em;
-  color: rgba(238, 232, 220, 0.72);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
+  color: rgba(226, 220, 206, 0.58);
+  text-shadow: 0 1px 2px rgba(18, 16, 14, 0.42), 0 0 6px rgba(0, 0, 0, 0.22);
+  filter: blur(0.3px);
   cursor: pointer;
   z-index: 4;
   white-space: nowrap;
-  transition: color 0.35s ease;
+  transition: color 0.35s ease, filter 0.35s ease;
 }
 
 .room-stage[data-active-mood="night"] .wall-title {
-  color: rgba(240, 235, 224, 0.76);
+  color: rgba(228, 222, 208, 0.62);
 }
 
 .wall-title:hover {
-  color: rgba(250, 246, 238, 0.96);
+  color: rgba(246, 242, 234, 0.9);
+  filter: none;
 }
 
 /* True-aspect-ratio archival prints mounted directly on bare concrete wall */
@@ -402,19 +404,16 @@ body {
   filter: brightness(0.76) contrast(1.04) sepia(0.06) saturate(0.86);
 }
 
-/* Sketch A — Centered Museum Pair on Desktop Floor 1
-   Physical bounds for room-day.jpg (1344x756):
-   - Centered under DAVID GOEB (23.8%) & center pendant, clear above turntable/CD (57%)
-   - Umeda mist girl (tall hero) + Old man in window (intimate ~58% scale study) */
+/* Sketch A — Museum Pair shifted gently left on Desktop Floor 1 */
 .gallery-wall.gallery-two-bay {
-  left: 24%;
-  right: 24%;
+  left: 16%;
+  right: 34%;
   top: 28.5%;
   height: 27.5%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4.5%;
+  gap: 5%;
   pointer-events: none;
 }
 
@@ -1360,15 +1359,16 @@ body {
     overflow: hidden;
   }
 
-  /* Side-by-side centered pair on mobile Floor 1 (tall Umeda hero + intimate ~55% Old Man study) */
+  /* Side-by-side pair shifted gently left on mobile Floor 1 (tall Umeda hero + intimate ~55% Old Man study) */
   .mobile-pair {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 18px;
     width: 100%;
     height: 100%;
     max-width: 86vw;
+    padding-right: 6vw;
     min-height: 0;
   }
 
@@ -1425,7 +1425,7 @@ body {
   .mobile-footer {
     position: relative;
     margin-top: auto;
-    z-index: 6;
+    z-index: 4;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1442,8 +1442,9 @@ body {
     font-weight: 500;
     letter-spacing: 0.34em;
     text-indent: 0.34em;
-    color: rgba(242, 236, 224, 0.84);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    color: rgba(230, 224, 210, 0.64);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    filter: blur(0.28px);
     cursor: pointer;
   }
 
