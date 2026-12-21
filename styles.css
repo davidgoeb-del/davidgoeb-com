@@ -106,6 +106,14 @@ body {
   height: 23%;
 }
 
+/* Main listening room bookend (Floor 6): centered under pendant lamp, below fan, above listening bench */
+.desktop-room.room-orig-right .desktop-room-wall {
+  left: 26%;
+  right: 26%;
+  top: 34%;
+  height: 22%;
+}
+
 .desktop-room-print-btn {
   flex: 0 1 42%;
   height: 100%;
@@ -140,12 +148,12 @@ body {
   outline-color: rgba(40, 34, 28, 0.52);
 }
 
-/* Soft, honest warm-evening lighting (no crushing black filter!) */
-.desktop-room[data-active-mood="amber"] .desktop-room-plate {
+/* Soft, honest warm-evening lighting for single-plate rooms (skip orig room which has real amber/night plates) */
+.desktop-room.room-single[data-active-mood="amber"] .desktop-room-plate {
   filter: sepia(0.12) brightness(0.96) saturate(1.04);
 }
 
-.desktop-room[data-active-mood="night"] .desktop-room-plate {
+.desktop-room.room-single[data-active-mood="night"] .desktop-room-plate {
   filter: brightness(0.82) contrast(1.02) saturate(0.92);
 }
 
@@ -196,8 +204,8 @@ body {
   font-size: 10px;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: rgba(238, 232, 220, 0.72);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  color: rgba(244, 241, 234, 0.92);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 0, 0, 0.5);
   cursor: pointer;
   z-index: 6;
 }
@@ -373,34 +381,39 @@ body {
   filter: brightness(0.76) contrast(1.04) sepia(0.06) saturate(0.86);
 }
 
-/* Casual leaning postcard portrait against the wall beside the music setup */
-.postcard-hotspot {
-  left: 60.2%;
-  top: 63.3%;
-  width: 4.5%;
-  z-index: 4;
-  transform: rotate(2.5deg);
-  transition: transform 0.25s ease;
+/* Curated asymmetric triptych on desktop Floor 1 (matches mobile Floor 1 photo-for-photo) */
+.gallery-wall.gallery-triptych {
+  left: 24%;
+  right: 24%;
+  top: 29.5%;
+  height: 27%;
+  justify-content: center;
+  gap: 5%;
 }
 
-.postcard-hotspot:hover {
-  transform: rotate(1deg);
+.trip-left {
+  flex: 0 0 auto;
+  height: 100%;
 }
 
-.postcard-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  padding: 2px;
-  background: #d2cbc0;
-  outline: 1px solid rgba(58, 49, 40, 0.34);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
-  filter: brightness(0.88) contrast(0.98) saturate(0.92);
-  transition: filter 1.2s ease, outline-color 0.25s ease;
+.trip-right {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+  height: 100%;
+  pointer-events: none;
 }
 
-.postcard-hotspot:hover .postcard-img {
-  outline-color: rgba(244, 241, 234, 0.5);
+.trip-small {
+  flex: 0 1 44%;
+  height: 44%;
+}
+
+.trip-small-img {
+  padding: clamp(3px, 0.4vw, 6px);
 }
 
 /* Minimal About Card Overlay */
@@ -1406,9 +1419,13 @@ body {
     opacity: 1;
   }
 
-  /* Prop-focused crops so every mobile room features the exact handcrafted details */
+  /* Prop-focused crops so every mobile floor shows a distinct view (zero identical repeats) */
   .studio-room.room-white .studio-room-plate {
     object-position: 82% 50%;
+  }
+
+  .studio-room.room-white-left .studio-room-plate {
+    object-position: 20% 50%;
   }
 
   .studio-room.room-timber .studio-room-plate {
@@ -1419,6 +1436,10 @@ body {
     object-position: 54% 50%;
   }
 
+  .studio-room.room-orig-right .studio-room-plate {
+    object-position: 90% 50%;
+  }
+
   .studio-room.room-tatami {
     padding-top: 34vh;
   }
@@ -1427,8 +1448,23 @@ body {
     padding-top: 30vh;
   }
 
-  .studio-room.room-white {
+  .studio-room.room-white,
+  .studio-room.room-white-left {
     padding-top: 29vh;
+  }
+
+  .studio-room.room-orig-right {
+    padding-top: 42vh;
+  }
+
+  .studio-room.room-orig-right .studio-room-cluster {
+    max-width: 78vw;
+    margin-left: -6vw;
+  }
+
+  .studio-room.room-orig-right .studio-room-row .studio-room-img {
+    max-width: 35vw;
+    max-height: 15vh;
   }
 
   /* Match ambient time-of-day mood gently across single-plate rooms (never crush to black) */

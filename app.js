@@ -72,14 +72,12 @@ function nextTriple() {
   return picked;
 }
 
-// Desktop Room 1 Hero Anchor Trio (fixed — prints never swap unexpectedly)
+// Floor 1 Hero Pair (identical on desktop & mobile; portrait tile opens About)
 const desktopLeftIdx = PHOTOS.findIndex((p) => p.src.includes("photo-02.jpg")); // B&W old man in window
 const desktopMidIdx = PHOTOS.findIndex((p) => p.src.includes("photo-08.jpg")); // Umeda Sky mist shot
-const desktopRightIdx = PHOTOS.findIndex((p) => p.src.includes("photo-12.jpg")); // Overpass sunflare
 
 let leftIndex = desktopLeftIdx >= 0 ? desktopLeftIdx : 0;
 let middleIndex = desktopMidIdx >= 0 ? desktopMidIdx : 1;
-let rightIndex = desktopRightIdx >= 0 ? desktopRightIdx : 2;
 let currentMood = "day";
 let lastNaturalMood = "day";
 
@@ -155,24 +153,32 @@ function setWallImage(imgEl, idx, fade = false) {
 // Desktop Room 1 prints are calm and permanent — click any print to step closer in lightbox
 setWallImage(frameLeftImg, leftIndex, false);
 setWallImage(frameMiddleImg, middleIndex, false);
-setWallImage(frameRightImg, rightIndex, false);
+if (frameRightImg) setWallImage(frameRightImg, leftIndex, false);
 
 // Clicking any wall print opens it big in the foreground (never stops the music)
 frameLeftBtn.addEventListener("click", () => openLightbox(leftIndex));
 frameMiddleBtn.addEventListener("click", () => openLightbox(middleIndex));
-frameRightBtn.addEventListener("click", () => openLightbox(rightIndex));
+if (frameRightBtn) frameRightBtn.addEventListener("click", () => openLightbox(leftIndex));
 
-// Curated building floor sequence (max 2 prints per lower room, zero audio gear downstairs)
-const DESKTOP_LOWER_ROOMS = [
-  { src: "public/room/room-white-concrete.jpg?v=2", cls: "room-white", label: "Whitewashed Concrete Loft" },
-  { src: "public/room/room-timber-plaster.jpg?v=2", cls: "room-timber", label: "Aged Timber & Plaster Studio" },
-  { src: "public/room/room-tatami-kyoto.jpg?v=2", cls: "room-tatami", label: "Kyoto Tatami Room" },
+// Shared 6-floor sequence for BOTH desktop and mobile (exact same room order & photo pairs):
+// Floor 1: Listening Room (Umeda girl, portrait, old man in window)
+// Floor 2: Whitewashed Concrete Loft (mobile crops right: guitar case + speaker)
+// Floor 3: Aged Timber & Plaster Studio (mobile crops right-center: MUJI table, Fuji camera, lamp, chair)
+// Floor 4: Kyoto Tatami Room (mobile crops center: low cedar table, cushions, lantern, shoji)
+// Floor 5: Whitewashed Concrete Loft (mobile crops left: olive tree + MUJI bench w/ throw & book)
+// Floor 6: Main Listening Room bookend (mobile crops right: hanging plant, brick, chair, coffee table, fan; real day/amber/night plates)
+const LOWER_ROOM_SEQUENCE = [
+  { type: "single", src: "public/room/room-white-concrete.jpg?v=2", cls: "room-white", label: "Whitewashed Concrete Loft" },
+  { type: "single", src: "public/room/room-timber-plaster.jpg?v=2", cls: "room-timber", label: "Aged Timber & Plaster Studio" },
+  { type: "single", src: "public/room/room-tatami-kyoto.jpg?v=2", cls: "room-tatami", label: "Kyoto Tatami Room" },
+  { type: "single", src: "public/room/room-white-concrete.jpg?v=2", cls: "room-white-left", label: "Whitewashed Concrete Loft — Olive Tree & Bench" },
+  { type: "orig", cls: "room-orig-right", label: "Main Studio — Reading Corner" },
 ];
 
-// Build lower Desktop Studio Rooms (max 2 realistic-scale prints per room + 1 calm empty room ready for future work)
+// Build lower Desktop Studio Rooms (exact same order & photo pairs as mobile)
 const desktopRoomsEl = document.getElementById("desktopRooms");
 if (desktopRoomsEl) {
-  const desktopHomeIds = new Set([leftIndex, middleIndex, rightIndex]);
+  const desktopHomeIds = new Set([leftIndex, middleIndex]);
   const desktopRest = PHOTOS.map((photo, idx) => ({ photo, idx })).filter(
     (entry) => entry.photo.src && !desktopHomeIds.has(entry.idx)
   );
@@ -180,44 +186,60 @@ if (desktopRoomsEl) {
   for (let i = 0; i < desktopRest.length; i += 2) {
     desktopChunks.push(desktopRest.slice(i, i + 2));
   }
-  desktopChunks.forEach((group, roomNum) => {
-    const roomDef = DESKTOP_LOWER_ROOMS[roomNum % DESKTOP_LOWER_ROOMS.length];
+  const totalDesktopRooms = Math.max(LOWER_ROOM_SEQUENCE.length, desktopChunks.length);
+  for (let roomNum = 0; roomNum < totalDesktopRooms; roomNum++) {
+    const roomDef = LOWER_ROOM_SEQUENCE[roomNum % LOWER_ROOM_SEQUENCE.length];
+    const group = desktopChunks[roomNum] || [];
     const section = document.createElement("section");
-    section.className = `desktop-room ${roomDef.cls}`;
+    section.className = `desktop-room ${roomDef.cls}` + (roomDef.type === "single" ? " room-single" : "");
     section.dataset.activeMood = currentMood;
     section.setAttribute("aria-label", roomDef.label);
 
     const inner = document.createElement("div");
     inner.className = "desktop-room-inner";
 
-    const plate = document.createElement("img");
-    plate.src = roomDef.src;
-    plate.alt = "";
-    plate.setAttribute("aria-hidden", "true");
-    plate.loading = "lazy";
-    plate.className = "desktop-room-plate is-active";
-    inner.appendChild(plate);
+    if (roomDef.type === "orig") {
+      ["day", "amber", "night"].forEach((mood) => {
+        const plate = document.createElement("img");
+        plate.src = `public/room/room-${mood}.jpg?v=2`;
+        plate.alt = "";
+        plate.dataset.mood = mood;
+        plate.setAttribute("aria-hidden", "true");
+        plate.loading = "lazy";
+        plate.className = "desktop-room-plate" + (mood === currentMood ? " is-active" : "");
+        inner.appendChild(plate);
+      });
+    } else {
+      const plate = document.createElement("img");
+      plate.src = roomDef.src;
+      plate.alt = "";
+      plate.setAttribute("aria-hidden", "true");
+      plate.loading = "lazy";
+      plate.className = "desktop-room-plate is-active";
+      inner.appendChild(plate);
+    }
 
     const grain = document.createElement("div");
     grain.className = "film-grain";
     grain.setAttribute("aria-hidden", "true");
 
-    const wall = document.createElement("div");
-    wall.className = "desktop-room-wall";
-    group.forEach((entry) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "desktop-room-print-btn";
-      btn.setAttribute("aria-label", "View photograph");
-      btn.innerHTML = `<img class="desktop-room-img" src="${entry.photo.src}" alt="Photograph by David Goeb" loading="lazy" />`;
-      btn.addEventListener("click", () => openLightbox(entry.idx));
-      wall.appendChild(btn);
-    });
-
-    inner.appendChild(wall);
+    if (group.length > 0) {
+      const wall = document.createElement("div");
+      wall.className = "desktop-room-wall";
+      group.forEach((entry) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "desktop-room-print-btn";
+        btn.setAttribute("aria-label", "View photograph");
+        btn.innerHTML = `<img class="desktop-room-img" src="${entry.photo.src}" alt="Photograph by David Goeb" loading="lazy" />`;
+        btn.addEventListener("click", () => openLightbox(entry.idx));
+        wall.appendChild(btn);
+      });
+      inner.appendChild(wall);
+    }
     inner.appendChild(grain);
 
-    if (roomNum === desktopChunks.length - 1) {
+    if (roomNum === totalDesktopRooms - 1) {
       const topBtn = document.createElement("button");
       topBtn.type = "button";
       topBtn.className = "desktop-room-top";
@@ -228,10 +250,11 @@ if (desktopRoomsEl) {
 
     section.appendChild(inner);
     desktopRoomsEl.appendChild(section);
-  });
+  }
 }
 
-// Casual leaning postcard + corner signature open About card
+// Portrait tile + wall title open About card
+const desktopPortraitBtn = document.getElementById("desktopPortraitBtn");
 const postcardBtn = document.getElementById("postcardBtn");
 const brandBtn = document.getElementById("brandBtn");
 const aboutOverlay = document.getElementById("aboutOverlay");
@@ -247,7 +270,8 @@ function closeAbout() {
   aboutOverlay.setAttribute("aria-hidden", "true");
 }
 
-postcardBtn.addEventListener("click", openAbout);
+if (desktopPortraitBtn) desktopPortraitBtn.addEventListener("click", openAbout);
+if (postcardBtn) postcardBtn.addEventListener("click", openAbout);
 brandBtn.addEventListener("click", openAbout);
 aboutClose.addEventListener("click", closeAbout);
 aboutOverlay.addEventListener("click", (e) => {
@@ -605,16 +629,8 @@ if (mobilePrintImg) {
     });
   }
 
-  // Exact same 4-room order as Desktop (cropped onto the featured props in each room):
-  // Floor 1: Original Warehouse Listening Room (rendered above)
-  // Floor 2: Whitewashed Concrete Loft (guitar case w/ stickers + pale-oak speaker)
-  // Floor 3: Aged Timber & Plaster Studio (MUJI table/chair, Fuji camera, akari lamp, walnut speaker)
-  // Floor 4: Kyoto Tatami Room (zataku table, linen/indigo cushions, teacup, andon lantern, shoji)
-  const MOBILE_LOWER_SEQUENCE = [
-    { type: "single", src: "public/room/room-white-concrete.jpg?v=2", cls: "room-white", label: "Whitewashed Concrete Loft" },
-    { type: "single", src: "public/room/room-timber-plaster.jpg?v=2", cls: "room-timber", label: "Aged Timber & Plaster Studio" },
-    { type: "single", src: "public/room/room-tatami-kyoto.jpg?v=2", cls: "room-tatami", label: "Kyoto Tatami Room" },
-  ];
+  // Exact same shared 6-floor sequence as Desktop (different portrait crops per room):
+  const MOBILE_LOWER_SEQUENCE = LOWER_ROOM_SEQUENCE;
 
   // Build curated lower concrete studio rooms (max 2 realistic-scale prints per room)
   const mobileRoomsEl = document.getElementById("mobileRooms");
