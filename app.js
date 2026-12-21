@@ -244,15 +244,21 @@ if (desktopRoomsEl) {
     topBtn.className = "desktop-room-top";
     topBtn.textContent = "↑ listening room";
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    inner.appendChild(topBtn);
-
     if (roomNum === totalDesktopRooms - 1) {
-      topBtn.style.bottom = "32px";
-      const links = document.createElement("nav");
-      links.className = "room-footer-links desktop-room-footer-links";
-      links.setAttribute("aria-label", "External links");
-      links.innerHTML = `<a href="https://www.instagram.com/davidjohngoeb" target="_blank" rel="noopener noreferrer">instagram</a><span aria-hidden="true">&middot;</span><a href="https://velumestudios.com" target="_blank" rel="noopener noreferrer">velume studios</a>`;
-      inner.appendChild(links);
+      const bar = document.createElement("div");
+      bar.className = "room-footer-bar desktop-room-footer-bar";
+      bar.innerHTML = `<a href="https://www.instagram.com/davidjohngoeb" target="_blank" rel="noopener noreferrer">instagram</a>`;
+      bar.appendChild(topBtn);
+      const rightLink = document.createElement("a");
+      rightLink.href = "https://velumestudios.com";
+      rightLink.target = "_blank";
+      rightLink.rel = "noopener noreferrer";
+      rightLink.textContent = "velume studios";
+      bar.appendChild(rightLink);
+      topBtn.classList.add("is-inline");
+      inner.appendChild(bar);
+    } else {
+      inner.appendChild(topBtn);
     }
 
     section.appendChild(inner);
@@ -727,14 +733,21 @@ if (mobilePrintImg) {
       backBtn.addEventListener("click", () =>
         mobileScrollEl.scrollTo({ top: 0, behavior: "smooth" })
       );
-      room.appendChild(backBtn);
-
       if (roomNum === totalRooms - 1) {
-        const links = document.createElement("nav");
-        links.className = "room-footer-links studio-room-footer-links";
-        links.setAttribute("aria-label", "External links");
-        links.innerHTML = `<a href="https://www.instagram.com/davidjohngoeb" target="_blank" rel="noopener noreferrer">instagram</a><span aria-hidden="true">&middot;</span><a href="https://velumestudios.com" target="_blank" rel="noopener noreferrer">velume studios</a>`;
-        room.appendChild(links);
+        const bar = document.createElement("div");
+        bar.className = "room-footer-bar studio-room-footer-bar";
+        bar.innerHTML = `<a href="https://www.instagram.com/davidjohngoeb" target="_blank" rel="noopener noreferrer">instagram</a>`;
+        backBtn.classList.add("is-inline");
+        bar.appendChild(backBtn);
+        const rightLink = document.createElement("a");
+        rightLink.href = "https://velumestudios.com";
+        rightLink.target = "_blank";
+        rightLink.rel = "noopener noreferrer";
+        rightLink.textContent = "velume studios";
+        bar.appendChild(rightLink);
+        room.appendChild(bar);
+      } else {
+        room.appendChild(backBtn);
       }
 
       room.appendChild(grain);
