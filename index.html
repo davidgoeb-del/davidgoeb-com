@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>David Goeb — Studio Gallery</title>
-  <link rel="stylesheet" href="styles.css?v=57" />
+  <link rel="stylesheet" href="styles.css?v=59" />
 </head>
 <body>
   <main class="viewport">
@@ -40,17 +40,6 @@
         <img src="public/photos/portrait.jpg?v=2" alt="David Goeb with Fujifilm camera" class="postcard-img" />
       </button>
 
-      <!-- Minimal About Card (music keeps playing) -->
-      <section class="about-overlay" id="aboutOverlay" aria-hidden="true" role="dialog" aria-label="About David Goeb">
-        <div class="about-card">
-          <button class="about-close" id="aboutClose" type="button" aria-label="Close about card">&times;</button>
-          <img src="public/photos/portrait.jpg?v=2" alt="David Goeb with Fujifilm camera" class="about-portrait" />
-          <div class="about-body">
-            <h2>David Goeb</h2>
-          </div>
-        </div>
-      </section>
-
       <!-- Soft Warm Ambient Glow around the Listening Station (only visible while playing) -->
       <div class="audio-glow" id="audioGlow" aria-hidden="true"></div>
 
@@ -63,50 +52,6 @@
 
       <!-- Hotspot 5: Photobook on the wood coffee table (opens full gallery) -->
       <button class="hotspot book-hotspot" id="bookBtn" type="button" aria-label="Open photo gallery"></button>
-
-      <!-- Minimal Full-Screen Gallery / Contact Sheet Overlay (music keeps playing) -->
-      <section class="gallery-overlay" id="galleryOverlay" aria-hidden="true" role="dialog" aria-label="Photo gallery">
-        <div class="gallery-header">
-          <span class="gallery-title">gallery</span>
-          <button class="gallery-close" id="galleryClose" type="button" aria-label="Close gallery">&times;</button>
-        </div>
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </section>
-
-      <!-- Single Photo Lightbox -->
-      <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
-        <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">&times;</button>
-        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photo">&#8249;</button>
-        <figure class="lightbox-figure">
-          <img id="lightboxImg" src="" alt="" />
-          <figcaption id="lightboxCaption"></figcaption>
-        </figure>
-        <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next photo">&#8250;</button>
-      </div>
-
-      <!-- Sleek Translucent Mini-CD Listening Sleeve -->
-      <aside class="cd-sleeve" id="cdSleeve" aria-hidden="true">
-        <div class="cd-sleeve-top">
-          <div class="mini-disc" id="miniDisc" aria-hidden="true"></div>
-          <div class="cd-now">
-            <span class="cd-now-title" id="cdNowTitle">Not My Sun — Lowfi Remix</span>
-            <span class="cd-now-time" id="cdNowTime">0:00 / 0:00</span>
-          </div>
-          <button class="cd-sleeve-close" id="cdSleeveClose" type="button" aria-label="Close player">&times;</button>
-        </div>
-
-        <button class="cd-progress" id="cdProgress" type="button" aria-label="Seek track">
-          <span class="cd-progress-fill" id="cdProgressFill"></span>
-        </button>
-
-        <div class="cd-controls">
-          <button class="cd-ctrl-btn" id="cdPrevBtn" type="button" aria-label="Previous track">&#9664;&#9664;</button>
-          <button class="cd-ctrl-btn cd-play-btn" id="cdPlayBtn" type="button" aria-label="Play or pause">&#9654;</button>
-          <button class="cd-ctrl-btn" id="cdNextBtn" type="button" aria-label="Next track">&#9654;&#9654;</button>
-        </div>
-
-        <ul class="track-list" id="trackList"></ul>
-      </aside>
 
       <!-- Physical Light Controls: Skylight & Pendant Lamps -->
       <button class="hotspot skylight-hotspot" id="skylightBtn" type="button" aria-label="Toggle afternoon light from the skylight"></button>
@@ -124,8 +69,63 @@
     </div>
   </main>
 
-    <audio id="audioPlayer" preload="metadata"></audio>
-  </main>
+  <!-- Shared Overlays (live outside .viewport so they work identically on desktop AND mobile) -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <!-- Minimal About Card (music keeps playing) -->
+  <section class="about-overlay" id="aboutOverlay" aria-hidden="true" role="dialog" aria-label="About David Goeb">
+    <div class="about-card">
+      <button class="about-close" id="aboutClose" type="button" aria-label="Close about card">&times;</button>
+      <img src="public/photos/portrait.jpg?v=2" alt="David Goeb with Fujifilm camera" class="about-portrait" />
+      <div class="about-body">
+        <h2>David Goeb</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Full-Screen Gallery / Contact Sheet Overlay (music keeps playing) -->
+  <section class="gallery-overlay" id="galleryOverlay" aria-hidden="true" role="dialog" aria-label="Photo gallery">
+    <div class="gallery-header">
+      <span class="gallery-title">gallery</span>
+      <button class="gallery-close" id="galleryClose" type="button" aria-label="Close gallery">&times;</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- Single Photo Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <!-- Sleek Translucent Mini-CD Listening Sleeve -->
+  <aside class="cd-sleeve" id="cdSleeve" aria-hidden="true">
+    <div class="cd-sleeve-top">
+      <div class="mini-disc" id="miniDisc" aria-hidden="true"></div>
+      <div class="cd-now">
+        <span class="cd-now-title" id="cdNowTitle">Marigold — Lowfi Remix</span>
+        <span class="cd-now-time" id="cdNowTime">0:00 / 0:00</span>
+      </div>
+      <button class="cd-sleeve-close" id="cdSleeveClose" type="button" aria-label="Close player">&times;</button>
+    </div>
+
+    <button class="cd-progress" id="cdProgress" type="button" aria-label="Seek track">
+      <span class="cd-progress-fill" id="cdProgressFill"></span>
+    </button>
+
+    <div class="cd-controls">
+      <button class="cd-ctrl-btn" id="cdPrevBtn" type="button" aria-label="Previous track">&#9664;&#9664;</button>
+      <button class="cd-ctrl-btn cd-play-btn" id="cdPlayBtn" type="button" aria-label="Play or pause">&#9654;</button>
+      <button class="cd-ctrl-btn" id="cdNextBtn" type="button" aria-label="Next track">&#9654;&#9654;</button>
+    </div>
+
+    <ul class="track-list" id="trackList"></ul>
+  </aside>
 
   <!-- Lower Desktop Studio Rooms (scroll straight down — no CD player, music keeps playing) -->
   <div class="desktop-rooms" id="desktopRooms"></div>
@@ -143,8 +143,17 @@
       <!-- Tap ceiling/skylight to shift day -> amber -> night -->
       <button class="mobile-light-tap" id="mobileLightBtn" type="button" aria-label="Change room lighting"></button>
 
-      <!-- Tap the CD player / turntable directly on the phone to open song selections -->
-      <button class="mobile-player-tap" id="mobilePlayerTap" type="button" aria-label="Open CD player and song list"></button>
+      <!-- Tap the circular CD disc on the upright player to open song selections -->
+      <button class="mobile-player-tap" id="mobilePlayerTap" type="button" aria-label="Open CD player and song list">
+        <span class="mobile-cd-ring" aria-hidden="true"></span>
+      </button>
+
+      <!-- Engraved Bench-Rim Listen Control (matches desktop 1:1) -->
+      <button class="mobile-bench-listen" id="mobileListenBtn" type="button" aria-label="Listen to music">
+        <span class="hud-play-icon" aria-hidden="true">&#9656;</span>
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="mobileListenText">listen</span>
+      </button>
 
       <div class="mobile-stage" id="mobileStage">
         <div class="mobile-triptych">
@@ -164,11 +173,6 @@
 
       <footer class="mobile-footer">
         <button class="mobile-title" id="mobileBrandBtn" type="button" aria-label="About David Goeb">DAVID GOEB</button>
-        <button class="mobile-action" id="mobileListenBtn" type="button" aria-label="Listen to music">
-          <span class="hud-play-icon" aria-hidden="true">&#9656;</span>
-          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span id="mobileListenText">listen</span>
-        </button>
       </footer>
     </section>
 
@@ -176,6 +180,6 @@
     <div id="mobileRooms"></div>
   </div>
 
-  <script src="app.js?v=57"></script>
+  <script src="app.js?v=58"></script>
 </body>
 </html>
