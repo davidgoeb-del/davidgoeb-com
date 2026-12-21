@@ -1110,9 +1110,8 @@ body {
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
-    scroll-behavior: smooth;
     scroll-snap-type: y mandatory;
-    background: #1a1916;
+    background: #141311;
   }
 
   .mobile-room {
@@ -1313,7 +1312,7 @@ body {
     color: rgba(242, 236, 224, 0.72);
   }
 
-  /* Lower Studio Rooms — hung at true standing eye-level, well above bench seating height */
+  /* Lower Studio Rooms — flush full-screen snap with soft top shadow (no black gap border) */
   .studio-room {
     position: relative;
     width: 100%;
@@ -1329,8 +1328,7 @@ body {
     padding: 28vh 22px 36px;
     overflow: hidden;
     background: #141311;
-    box-shadow: inset 0 28px 34px -18px rgba(0, 0, 0, 0.72);
-    border-top: 10px solid #0e0d0b;
+    box-shadow: inset 0 24px 32px -18px rgba(0, 0, 0, 0.58);
   }
 
   .studio-room-plate {
@@ -1349,29 +1347,17 @@ body {
     opacity: 1;
   }
 
-  /* Exact floor crops matching our 5 distinct room architectures */
-  .studio-room.room-orig-left .studio-room-plate {
-    object-position: 23% 48%;
-  }
-
-  .studio-room.room-orig-right .studio-room-plate {
-    object-position: 80% 48%;
-  }
-
+  /* Prop-focused crops so every mobile room features the exact handcrafted details */
   .studio-room.room-white .studio-room-plate {
-    object-position: 48% 50%;
+    object-position: 82% 50%;
   }
 
   .studio-room.room-timber .studio-room-plate {
-    object-position: 54% 50%;
+    object-position: 68% 50%;
   }
 
   .studio-room.room-tatami .studio-room-plate {
-    object-position: 50% 50%;
-  }
-
-  .studio-room.room-orig-right {
-    padding-top: 34vh;
+    object-position: 54% 50%;
   }
 
   .studio-room.room-tatami {
@@ -1383,7 +1369,7 @@ body {
   }
 
   .studio-room.room-white {
-    padding-top: 30vh;
+    padding-top: 29vh;
   }
 
   /* Match ambient time-of-day mood gently across single-plate rooms (never crush to black) */

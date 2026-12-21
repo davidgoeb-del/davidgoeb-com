@@ -605,16 +605,12 @@ if (mobilePrintImg) {
     });
   }
 
-  // Exact floor sequence on mobile:
-  // Floor 1: Original Warehouse Center (already rendered above)
-  // Floor 2: Original Warehouse Left wing
-  // Floor 3: Original Warehouse Right wing (exposed brick, hanging plant, oak chair, table)
-  // Floor 4: Whitewashed Concrete Loft (guitar case, MUJI bench, olive tree)
-  // Floor 5: Aged Timber & Plaster Studio (MUJI table/chair, Fuji camera, akari lamp, speaker)
-  // Floor 6: Kyoto Tatami Room (zataku table, linen/indigo cushions, andon lantern, speaker)
+  // Exact same 4-room order as Desktop (cropped onto the featured props in each room):
+  // Floor 1: Original Warehouse Listening Room (rendered above)
+  // Floor 2: Whitewashed Concrete Loft (guitar case w/ stickers + pale-oak speaker)
+  // Floor 3: Aged Timber & Plaster Studio (MUJI table/chair, Fuji camera, akari lamp, walnut speaker)
+  // Floor 4: Kyoto Tatami Room (zataku table, linen/indigo cushions, teacup, andon lantern, shoji)
   const MOBILE_LOWER_SEQUENCE = [
-    { type: "orig", cls: "room-orig-left", label: "Warehouse Left Wing" },
-    { type: "orig", cls: "room-orig-right", label: "Warehouse Right Wing" },
     { type: "single", src: "public/room/room-white-concrete.jpg?v=2", cls: "room-white", label: "Whitewashed Concrete Loft" },
     { type: "single", src: "public/room/room-timber-plaster.jpg?v=2", cls: "room-timber", label: "Aged Timber & Plaster Studio" },
     { type: "single", src: "public/room/room-tatami-kyoto.jpg?v=2", cls: "room-tatami", label: "Kyoto Tatami Room" },
