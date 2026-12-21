@@ -103,6 +103,7 @@ function setMood(mood) {
     plate.classList.toggle("is-active", plate.dataset.mood === mood);
   });
   document.querySelectorAll(".mobile-plate, .studio-room-plate, .desktop-room-plate").forEach((plate) => {
+    if (!plate.dataset.mood) return; // single-plate rooms stay visible and shift via CSS mood tint
     plate.classList.toggle("is-active", plate.dataset.mood === mood);
   });
   document.querySelectorAll(".desktop-room").forEach((room) => {
