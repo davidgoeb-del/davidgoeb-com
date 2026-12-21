@@ -493,6 +493,62 @@ body {
   cursor: pointer;
 }
 
+.about-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: lowercase;
+  color: var(--ink-muted);
+}
+
+.about-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.about-links a:hover {
+  color: var(--ink);
+}
+
+.room-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: lowercase;
+  color: rgba(244, 241, 234, 0.82);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 0, 0, 0.5);
+  z-index: 6;
+}
+
+.room-footer-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+
+.room-footer-links a:hover {
+  opacity: 0.72;
+}
+
+.desktop-room-footer-links {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+}
+
+.studio-room-footer-links {
+  position: relative;
+  margin-top: 2px;
+  padding-bottom: 4px;
+}
+
 .about-portrait {
   display: block;
   width: 100%;

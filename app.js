@@ -246,6 +246,15 @@ if (desktopRoomsEl) {
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     inner.appendChild(topBtn);
 
+    if (roomNum === totalDesktopRooms - 1) {
+      topBtn.style.bottom = "32px";
+      const links = document.createElement("nav");
+      links.className = "room-footer-links desktop-room-footer-links";
+      links.setAttribute("aria-label", "External links");
+      links.innerHTML = `<a href="https://www.instagram.com/davidjohngoeb" target="_blank" rel="noopener noreferrer">instagram</a><span aria-hidden="true">&middot;</span><a href="https://velumestudios.com" target="_blank" rel="noopener noreferrer">velume studios</a>`;
+      inner.appendChild(links);
+    }
+
     section.appendChild(inner);
     desktopRoomsEl.appendChild(section);
   }
@@ -719,6 +728,14 @@ if (mobilePrintImg) {
         mobileScrollEl.scrollTo({ top: 0, behavior: "smooth" })
       );
       room.appendChild(backBtn);
+
+      if (roomNum === totalRooms - 1) {
+        const links = document.createElement("nav");
+        links.className = "room-footer-links studio-room-footer-links";
+        links.setAttribute("aria-label", "External links");
+        links.innerHTML = `<a href="https://www.instagram.com/davidjohngoeb" target="_blank" rel="noopener noreferrer">instagram</a><span aria-hidden="true">&middot;</span><a href="https://velumestudios.com" target="_blank" rel="noopener noreferrer">velume studios</a>`;
+        room.appendChild(links);
+      }
 
       room.appendChild(grain);
       mobileRoomsEl.appendChild(room);
