@@ -14,17 +14,19 @@
   --border: rgba(244, 241, 234, 0.16);
 }
 
-html,
+html {
+  width: 100%;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  background: var(--bg);
+}
+
 body {
   width: 100%;
   min-height: 100%;
   background: var(--bg);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -106,12 +108,29 @@ body {
   height: 23%;
 }
 
-/* Main listening room bookend (Floor 6): centered under pendant lamp, below fan, above listening bench */
+/* Main listening room bookend (Floor 6): stacked vertically on the left bare concrete wall
+   so the listening station, wall fan, hanging plant, brick, chair & table breathe cleanly */
 .desktop-room.room-orig-right .desktop-room-wall {
-  left: 26%;
-  right: 26%;
-  top: 34%;
-  height: 22%;
+  left: 20%;
+  right: auto;
+  top: 23%;
+  width: 20%;
+  height: 35%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+}
+
+.desktop-room.room-orig-right .desktop-room-print-btn {
+  flex: 0 1 46%;
+  width: 100%;
+  height: 46%;
+}
+
+.desktop-room.room-orig-right .desktop-room-img {
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .desktop-room-print-btn {
@@ -1456,17 +1475,30 @@ body {
   }
 
   .studio-room.room-orig-right {
-    padding-top: 42vh;
+    align-items: flex-start;
+    padding: 36vh 22px 26px;
   }
 
   .studio-room.room-orig-right .studio-room-cluster {
-    max-width: 78vw;
-    margin-left: -6vw;
+    align-items: flex-start;
+    width: auto;
+    max-width: 56vw;
+    margin-left: 2vw;
+  }
+
+  .studio-room.room-orig-right .studio-room-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 
   .studio-room.room-orig-right .studio-room-row .studio-room-img {
-    max-width: 35vw;
-    max-height: 15vh;
+    max-width: 46vw;
+    max-height: 15.5vh;
+  }
+
+  .studio-room.room-orig-right .studio-room-top {
+    align-self: center;
   }
 
   /* Match ambient time-of-day mood gently across single-plate rooms (never crush to black) */
@@ -1578,8 +1610,8 @@ body {
     font-size: 10px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: rgba(242, 236, 224, 0.78);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    color: rgba(244, 241, 234, 0.9);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 16px rgba(0, 0, 0, 0.5);
     cursor: pointer;
   }
 }

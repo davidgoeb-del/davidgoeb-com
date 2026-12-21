@@ -239,14 +239,12 @@ if (desktopRoomsEl) {
     }
     inner.appendChild(grain);
 
-    if (roomNum === totalDesktopRooms - 1) {
-      const topBtn = document.createElement("button");
-      topBtn.type = "button";
-      topBtn.className = "desktop-room-top";
-      topBtn.textContent = "↑ listening room";
-      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-      inner.appendChild(topBtn);
-    }
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "desktop-room-top";
+    topBtn.textContent = "↑ listening room";
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    inner.appendChild(topBtn);
 
     section.appendChild(inner);
     desktopRoomsEl.appendChild(section);
@@ -713,16 +711,14 @@ if (mobilePrintImg) {
         room.appendChild(cluster);
       }
 
-      if (roomNum === totalRooms - 1) {
-        const backBtn = document.createElement("button");
-        backBtn.type = "button";
-        backBtn.className = "studio-room-top";
-        backBtn.textContent = "↑ listening room";
-        backBtn.addEventListener("click", () =>
-          mobileScrollEl.scrollTo({ top: 0, behavior: "smooth" })
-        );
-        room.appendChild(backBtn);
-      }
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "studio-room-top";
+      backBtn.textContent = "↑ listening room";
+      backBtn.addEventListener("click", () =>
+        mobileScrollEl.scrollTo({ top: 0, behavior: "smooth" })
+      );
+      room.appendChild(backBtn);
 
       room.appendChild(grain);
       mobileRoomsEl.appendChild(room);
