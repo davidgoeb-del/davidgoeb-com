@@ -162,7 +162,15 @@ frameLeftBtn.addEventListener("click", () => openLightbox(leftIndex));
 frameMiddleBtn.addEventListener("click", () => openLightbox(middleIndex));
 frameRightBtn.addEventListener("click", () => openLightbox(rightIndex));
 
-// Build lower Desktop Studio Rooms (3 uncropped prints per room, synced day/amber/night lighting)
+// Signature lower studio room architectures (no audio gear downstairs)
+const LOWER_ROOM_PLATES = [
+  { src: "public/room/room-white-concrete.jpg", label: "Whitewashed Concrete Loft" },
+  { src: "public/room/room-timber-plaster.jpg", label: "Aged Timber & Plaster Studio" },
+  { src: "public/room/room-tatami-kyoto.jpg", label: "Kyoto Tatami Room" },
+  { src: "public/room/room-day.jpg?v=2", label: "Concrete Warehouse Right Wing" },
+];
+
+// Build lower Desktop Studio Rooms (2 calm, realistically-scaled prints side-by-side per room)
 const desktopRoomsEl = document.getElementById("desktopRooms");
 if (desktopRoomsEl) {
   const desktopHomeIds = new Set([leftIndex, middleIndex, rightIndex]);
@@ -170,28 +178,26 @@ if (desktopRoomsEl) {
     (entry) => entry.photo.src && !desktopHomeIds.has(entry.idx)
   );
   const desktopChunks = [];
-  for (let i = 0; i < desktopRest.length; i += 3) {
-    desktopChunks.push(desktopRest.slice(i, i + 3));
+  for (let i = 0; i < desktopRest.length; i += 2) {
+    desktopChunks.push(desktopRest.slice(i, i + 2));
   }
   desktopChunks.forEach((group, roomNum) => {
+    const roomDef = LOWER_ROOM_PLATES[roomNum % LOWER_ROOM_PLATES.length];
     const section = document.createElement("section");
     section.className = "desktop-room";
     section.dataset.activeMood = currentMood;
-    section.setAttribute("aria-label", `Gallery room ${roomNum + 2}`);
+    section.setAttribute("aria-label", roomDef.label);
 
     const inner = document.createElement("div");
     inner.className = "desktop-room-inner";
 
-    ["day", "amber", "night"].forEach((mood) => {
-      const plate = document.createElement("img");
-      plate.src = `public/room/room-${mood}.jpg?v=2`;
-      plate.alt = "";
-      plate.dataset.mood = mood;
-      plate.setAttribute("aria-hidden", "true");
-      plate.loading = "lazy";
-      plate.className = "desktop-room-plate" + (mood === currentMood ? " is-active" : "");
-      inner.appendChild(plate);
-    });
+    const plate = document.createElement("img");
+    plate.src = roomDef.src;
+    plate.alt = "";
+    plate.setAttribute("aria-hidden", "true");
+    plate.loading = "lazy";
+    plate.className = "desktop-room-plate is-active";
+    inner.appendChild(plate);
 
     const grain = document.createElement("div");
     grain.className = "film-grain";
@@ -621,25 +627,23 @@ if (mobilePrintImg) {
     };
 
     const chunks = [];
-    for (let i = 0; i < otherPhotos.length; i += 3) {
-      chunks.push(otherPhotos.slice(i, i + 3));
+    for (let i = 0; i < otherPhotos.length; i += 2) {
+      chunks.push(otherPhotos.slice(i, i + 2));
     }
 
     chunks.forEach((group, roomNum) => {
+      const roomDef = LOWER_ROOM_PLATES[roomNum % LOWER_ROOM_PLATES.length];
       const room = document.createElement("section");
-      room.className = `studio-room room-var-${roomNum % 4}`;
-      room.setAttribute("aria-label", `Gallery room ${roomNum + 2}`);
+      room.className = `studio-room room-var-${roomNum % LOWER_ROOM_PLATES.length}`;
+      room.setAttribute("aria-label", roomDef.label);
 
-      ["day", "amber", "night"].forEach((mood) => {
-        const plate = document.createElement("img");
-        plate.src = `public/room/room-${mood}.jpg?v=2`;
-        plate.alt = "";
-        plate.dataset.mood = mood;
-        plate.setAttribute("aria-hidden", "true");
-        plate.loading = "lazy";
-        plate.className = "studio-room-plate" + (mood === currentMood ? " is-active" : "");
-        room.appendChild(plate);
-      });
+      const plate = document.createElement("img");
+      plate.src = roomDef.src;
+      plate.alt = "";
+      plate.setAttribute("aria-hidden", "true");
+      plate.loading = "lazy";
+      plate.className = "studio-room-plate is-active";
+      room.appendChild(plate);
 
       const scrim = document.createElement("div");
       scrim.className = "studio-room-scrim";
@@ -654,27 +658,12 @@ if (mobilePrintImg) {
 
       if (group.length === 1) {
         cluster.appendChild(makePrintBtn(group[0]));
-      } else if (group.length === 2) {
+      } else {
         const row = document.createElement("div");
         row.className = "studio-room-row";
         row.appendChild(makePrintBtn(group[0]));
         row.appendChild(makePrintBtn(group[1]));
         cluster.appendChild(row);
-      } else {
-        // Alternate top/bottom hero so each room feels naturally curated
-        const row = document.createElement("div");
-        row.className = "studio-room-row";
-        if (roomNum % 2 === 0) {
-          cluster.appendChild(makePrintBtn(group[0]));
-          row.appendChild(makePrintBtn(group[1]));
-          row.appendChild(makePrintBtn(group[2]));
-          cluster.appendChild(row);
-        } else {
-          row.appendChild(makePrintBtn(group[0]));
-          row.appendChild(makePrintBtn(group[1]));
-          cluster.appendChild(row);
-          cluster.appendChild(makePrintBtn(group[2]));
-        }
       }
 
       room.appendChild(scrim);

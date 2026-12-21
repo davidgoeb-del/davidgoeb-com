@@ -81,19 +81,19 @@ body {
 
 .desktop-room-wall {
   position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 26%;
-  height: 36%;
+  left: 20%;
+  right: 20%;
+  top: 29%;
+  height: 31%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4%;
+  justify-content: center;
+  gap: 8%;
   z-index: 3;
 }
 
 .desktop-room-print-btn {
-  flex: 1 1 0;
+  flex: 0 1 42%;
   height: 100%;
   display: flex;
   align-items: center;
@@ -109,29 +109,37 @@ body {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 100%;
-  padding: clamp(4px, 0.55vw, 8px);
-  background: #d2cbc0;
-  outline: 1px solid rgba(58, 49, 40, 0.34);
+  max-height: 82%;
+  padding: clamp(5px, 0.6vw, 9px);
+  background: #ded9cf;
+  outline: 1px solid rgba(58, 49, 40, 0.28);
   box-shadow:
-    0 3px 6px rgba(0, 0, 0, 0.28),
-    0 1px 2px rgba(0, 0, 0, 0.34);
-  filter: brightness(0.9) contrast(0.98) saturate(0.92);
+    0 3px 8px rgba(0, 0, 0, 0.22),
+    0 1px 2px rgba(0, 0, 0, 0.28);
+  filter: brightness(0.95) contrast(0.98) saturate(0.94);
   -webkit-user-drag: none;
   user-select: none;
   transition: filter 1.2s ease, outline-color 0.25s ease;
 }
 
 .desktop-room-print-btn:hover .desktop-room-img {
-  outline-color: rgba(244, 241, 234, 0.45);
+  outline-color: rgba(40, 34, 28, 0.52);
+}
+
+.desktop-room[data-active-mood="amber"] .desktop-room-plate {
+  filter: sepia(0.16) brightness(0.94) saturate(1.06);
+}
+
+.desktop-room[data-active-mood="night"] .desktop-room-plate {
+  filter: brightness(0.56) contrast(1.08) sepia(0.08);
 }
 
 .desktop-room[data-active-mood="amber"] .desktop-room-img {
-  filter: brightness(0.88) contrast(1.0) sepia(0.1) saturate(0.98);
+  filter: brightness(0.92) contrast(1.0) sepia(0.1) saturate(0.98);
 }
 
 .desktop-room[data-active-mood="night"] .desktop-room-img {
-  filter: brightness(0.76) contrast(1.04) sepia(0.06) saturate(0.86);
+  filter: brightness(0.68) contrast(1.06) sepia(0.08) saturate(0.86);
 }
 
 .desktop-room-top {
@@ -1299,21 +1307,34 @@ body {
     opacity: 1;
   }
 
-  /* Alternate between the REAL flat back concrete wall segments (never jammed into side corners) */
+  /* Curated crops for each distinct studio architecture */
   .studio-room.room-var-0 .studio-room-plate {
-    object-position: 23% 48%;
+    object-position: 50% 50%;
   }
 
   .studio-room.room-var-1 .studio-room-plate {
-    object-position: 82% 48%;
+    object-position: 50% 50%;
   }
 
   .studio-room.room-var-2 .studio-room-plate {
-    object-position: 30% 48%;
+    object-position: 56% 50%;
   }
 
   .studio-room.room-var-3 .studio-room-plate {
-    object-position: 72% 48%;
+    object-position: 80% 48%;
+  }
+
+  /* Match ambient time-of-day mood smoothly across all single-plate rooms */
+  .mobile-scroll[data-active-mood="amber"] .studio-room-plate {
+    filter: sepia(0.16) brightness(0.94) saturate(1.06);
+  }
+
+  .mobile-scroll[data-active-mood="night"] .studio-room-plate {
+    filter: brightness(0.56) contrast(1.08) sepia(0.08);
+  }
+
+  .studio-room.room-var-1 {
+    padding-top: 28vh;
   }
 
   .studio-room-scrim {
@@ -1388,14 +1409,13 @@ body {
   }
 
   .studio-room-row .studio-room-img {
-    max-width: 30vw;
-    max-height: 11.5vh;
-    padding: 3px;
+    max-width: 38vw;
+    max-height: 19vh;
+    padding: 4px;
   }
 
-  /* Standing eye-level hang — generous seating clearance above the bench & mug, clears fan & plant */
   .studio-room.room-var-1 {
-    padding-top: 32.5vh;
+    padding-top: 33vh;
   }
 
   .mobile-scroll[data-active-mood="amber"] .studio-room-img {
