@@ -162,15 +162,14 @@ frameLeftBtn.addEventListener("click", () => openLightbox(leftIndex));
 frameMiddleBtn.addEventListener("click", () => openLightbox(middleIndex));
 frameRightBtn.addEventListener("click", () => openLightbox(rightIndex));
 
-// Signature lower studio room architectures (no audio gear downstairs)
-const LOWER_ROOM_PLATES = [
-  { src: "public/room/room-white-concrete.jpg", label: "Whitewashed Concrete Loft" },
-  { src: "public/room/room-timber-plaster.jpg", label: "Aged Timber & Plaster Studio" },
-  { src: "public/room/room-tatami-kyoto.jpg", label: "Kyoto Tatami Room" },
-  { src: "public/room/room-day.jpg?v=2", label: "Concrete Warehouse Right Wing" },
+// Curated building floor sequence (max 2 prints per lower room, zero audio gear downstairs)
+const DESKTOP_LOWER_ROOMS = [
+  { src: "public/room/room-white-concrete.jpg?v=2", cls: "room-white", label: "Whitewashed Concrete Loft" },
+  { src: "public/room/room-timber-plaster.jpg?v=2", cls: "room-timber", label: "Aged Timber & Plaster Studio" },
+  { src: "public/room/room-tatami-kyoto.jpg?v=2", cls: "room-tatami", label: "Kyoto Tatami Room" },
 ];
 
-// Build lower Desktop Studio Rooms (2 calm, realistically-scaled prints side-by-side per room)
+// Build lower Desktop Studio Rooms (max 2 realistic-scale prints per room + 1 calm empty room ready for future work)
 const desktopRoomsEl = document.getElementById("desktopRooms");
 if (desktopRoomsEl) {
   const desktopHomeIds = new Set([leftIndex, middleIndex, rightIndex]);
@@ -182,9 +181,9 @@ if (desktopRoomsEl) {
     desktopChunks.push(desktopRest.slice(i, i + 2));
   }
   desktopChunks.forEach((group, roomNum) => {
-    const roomDef = LOWER_ROOM_PLATES[roomNum % LOWER_ROOM_PLATES.length];
+    const roomDef = DESKTOP_LOWER_ROOMS[roomNum % DESKTOP_LOWER_ROOMS.length];
     const section = document.createElement("section");
-    section.className = "desktop-room";
+    section.className = `desktop-room ${roomDef.cls}`;
     section.dataset.activeMood = currentMood;
     section.setAttribute("aria-label", roomDef.label);
 
@@ -606,7 +605,22 @@ if (mobilePrintImg) {
     });
   }
 
-  // Build curated lower concrete studio rooms (2-3 prints per room — scales effortlessly as photos grow)
+  // Exact floor sequence on mobile:
+  // Floor 1: Original Warehouse Center (already rendered above)
+  // Floor 2: Original Warehouse Left wing
+  // Floor 3: Original Warehouse Right wing (exposed brick, hanging plant, oak chair, table)
+  // Floor 4: Whitewashed Concrete Loft (guitar case, MUJI bench, olive tree)
+  // Floor 5: Aged Timber & Plaster Studio (MUJI table/chair, Fuji camera, akari lamp, speaker)
+  // Floor 6: Kyoto Tatami Room (zataku table, linen/indigo cushions, andon lantern, speaker)
+  const MOBILE_LOWER_SEQUENCE = [
+    { type: "orig", cls: "room-orig-left", label: "Warehouse Left Wing" },
+    { type: "orig", cls: "room-orig-right", label: "Warehouse Right Wing" },
+    { type: "single", src: "public/room/room-white-concrete.jpg?v=2", cls: "room-white", label: "Whitewashed Concrete Loft" },
+    { type: "single", src: "public/room/room-timber-plaster.jpg?v=2", cls: "room-timber", label: "Aged Timber & Plaster Studio" },
+    { type: "single", src: "public/room/room-tatami-kyoto.jpg?v=2", cls: "room-tatami", label: "Kyoto Tatami Room" },
+  ];
+
+  // Build curated lower concrete studio rooms (max 2 realistic-scale prints per room)
   const mobileRoomsEl = document.getElementById("mobileRooms");
   const mobileScrollEl = document.getElementById("mobileScroll");
 
@@ -631,19 +645,36 @@ if (mobilePrintImg) {
       chunks.push(otherPhotos.slice(i, i + 2));
     }
 
-    chunks.forEach((group, roomNum) => {
-      const roomDef = LOWER_ROOM_PLATES[roomNum % LOWER_ROOM_PLATES.length];
+    // Ensure at least all 5 signature rooms render (even if a room starts calm & empty for future photos)
+    const totalRooms = Math.max(MOBILE_LOWER_SEQUENCE.length, chunks.length);
+
+    for (let roomNum = 0; roomNum < totalRooms; roomNum++) {
+      const roomDef = MOBILE_LOWER_SEQUENCE[roomNum % MOBILE_LOWER_SEQUENCE.length];
+      const group = chunks[roomNum] || [];
       const room = document.createElement("section");
-      room.className = `studio-room room-var-${roomNum % LOWER_ROOM_PLATES.length}`;
+      room.className = `studio-room ${roomDef.cls}` + (roomDef.type === "single" ? " room-single" : "");
       room.setAttribute("aria-label", roomDef.label);
 
-      const plate = document.createElement("img");
-      plate.src = roomDef.src;
-      plate.alt = "";
-      plate.setAttribute("aria-hidden", "true");
-      plate.loading = "lazy";
-      plate.className = "studio-room-plate is-active";
-      room.appendChild(plate);
+      if (roomDef.type === "orig") {
+        ["day", "amber", "night"].forEach((mood) => {
+          const plate = document.createElement("img");
+          plate.src = `public/room/room-${mood}.jpg?v=2`;
+          plate.alt = "";
+          plate.dataset.mood = mood;
+          plate.setAttribute("aria-hidden", "true");
+          plate.loading = "lazy";
+          plate.className = "studio-room-plate" + (mood === currentMood ? " is-active" : "");
+          room.appendChild(plate);
+        });
+      } else {
+        const plate = document.createElement("img");
+        plate.src = roomDef.src;
+        plate.alt = "";
+        plate.setAttribute("aria-hidden", "true");
+        plate.loading = "lazy";
+        plate.className = "studio-room-plate is-active";
+        room.appendChild(plate);
+      }
 
       const scrim = document.createElement("div");
       scrim.className = "studio-room-scrim";
@@ -653,23 +684,24 @@ if (mobilePrintImg) {
       grain.className = "studio-room-grain";
       grain.setAttribute("aria-hidden", "true");
 
-      const cluster = document.createElement("div");
-      cluster.className = "studio-room-cluster";
+      room.appendChild(scrim);
 
-      if (group.length === 1) {
-        cluster.appendChild(makePrintBtn(group[0]));
-      } else {
-        const row = document.createElement("div");
-        row.className = "studio-room-row";
-        row.appendChild(makePrintBtn(group[0]));
-        row.appendChild(makePrintBtn(group[1]));
-        cluster.appendChild(row);
+      if (group.length > 0) {
+        const cluster = document.createElement("div");
+        cluster.className = "studio-room-cluster";
+        if (group.length === 1) {
+          cluster.appendChild(makePrintBtn(group[0]));
+        } else {
+          const row = document.createElement("div");
+          row.className = "studio-room-row";
+          row.appendChild(makePrintBtn(group[0]));
+          row.appendChild(makePrintBtn(group[1]));
+          cluster.appendChild(row);
+        }
+        room.appendChild(cluster);
       }
 
-      room.appendChild(scrim);
-      room.appendChild(cluster);
-
-      if (roomNum === chunks.length - 1) {
+      if (roomNum === totalRooms - 1) {
         const backBtn = document.createElement("button");
         backBtn.type = "button";
         backBtn.className = "studio-room-top";
@@ -682,7 +714,7 @@ if (mobilePrintImg) {
 
       room.appendChild(grain);
       mobileRoomsEl.appendChild(room);
-    });
+    }
   }
   const mobilePlayerTap = document.getElementById("mobilePlayerTap");
   const openMobileSleeve = () => {

@@ -81,15 +81,29 @@ body {
 
 .desktop-room-wall {
   position: absolute;
-  left: 20%;
-  right: 20%;
-  top: 29%;
-  height: 31%;
+  left: 24%;
+  right: 24%;
+  top: 33%;
+  height: 24%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8%;
   z-index: 3;
+}
+
+/* Respect the dark cedar pillars framing the Kyoto tatami back plaster wall */
+.desktop-room.room-tatami .desktop-room-wall {
+  left: 30%;
+  right: 30%;
+  top: 36%;
+  height: 21%;
+}
+
+/* Slight headroom lift on Timber/Plaster so prints sit right inside the skylight wash */
+.desktop-room.room-timber .desktop-room-wall {
+  top: 32%;
+  height: 23%;
 }
 
 .desktop-room-print-btn {
@@ -1307,34 +1321,50 @@ body {
     opacity: 1;
   }
 
-  /* Curated crops for each distinct studio architecture */
-  .studio-room.room-var-0 .studio-room-plate {
-    object-position: 50% 50%;
+  /* Exact floor crops matching our 5 distinct room architectures */
+  .studio-room.room-orig-left .studio-room-plate {
+    object-position: 23% 48%;
   }
 
-  .studio-room.room-var-1 .studio-room-plate {
-    object-position: 50% 50%;
-  }
-
-  .studio-room.room-var-2 .studio-room-plate {
-    object-position: 56% 50%;
-  }
-
-  .studio-room.room-var-3 .studio-room-plate {
+  .studio-room.room-orig-right .studio-room-plate {
     object-position: 80% 48%;
   }
 
-  /* Match ambient time-of-day mood smoothly across all single-plate rooms */
-  .mobile-scroll[data-active-mood="amber"] .studio-room-plate {
+  .studio-room.room-white .studio-room-plate {
+    object-position: 48% 50%;
+  }
+
+  .studio-room.room-timber .studio-room-plate {
+    object-position: 54% 50%;
+  }
+
+  .studio-room.room-tatami .studio-room-plate {
+    object-position: 50% 50%;
+  }
+
+  .studio-room.room-orig-right {
+    padding-top: 34vh;
+  }
+
+  .studio-room.room-tatami {
+    padding-top: 34vh;
+  }
+
+  .studio-room.room-timber {
+    padding-top: 30vh;
+  }
+
+  .studio-room.room-white {
+    padding-top: 30vh;
+  }
+
+  /* Match ambient time-of-day mood smoothly across single-plate rooms */
+  .mobile-scroll[data-active-mood="amber"] .studio-room.room-single .studio-room-plate {
     filter: sepia(0.16) brightness(0.94) saturate(1.06);
   }
 
-  .mobile-scroll[data-active-mood="night"] .studio-room-plate {
+  .mobile-scroll[data-active-mood="night"] .studio-room.room-single .studio-room-plate {
     filter: brightness(0.56) contrast(1.08) sepia(0.08);
-  }
-
-  .studio-room.room-var-1 {
-    padding-top: 28vh;
   }
 
   .studio-room-scrim {
